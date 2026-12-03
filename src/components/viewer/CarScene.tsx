@@ -1,0 +1,187 @@
+import { useEffect, useRef } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { Grid, OrbitControls } from '@react-three/drei';
+import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
+import * as THREE from 'three';
+import type { CarModel, SubsystemId, SystemFilter } from '../../types/car';
+import { FuscaProceduralModel } from './models/FuscaProceduralModel';
+
+interface CarSceneProps {
+  car: CarModel;
+  blowUp: number;
+  activeFilter: SystemFilter;
+  wireframeOpacity: number;
+  showBody: boolean;
+  selectedSubsystemId: SubsystemId | null;
+  hoveredSubsystemId: SubsystemId | null;
+  resetCameraTrigger: number;
+  onSelectSubsystem: (id: SubsystemId) => void;
+  onHoverSubsystem: (id: SubsystemId | null) => void;
+}
+
+const DEFAULT_CAMERA_POS = new THREE.Vector3(3.65, 2.05, 3.65);
+const DEFAULT_TARGET = new THREE.Vector3(0, 0.55, 0);
+
+interface CameraRigProps {
+  resetTrigger: number;
+}
+
+function CameraRig({ resetTrigger }: CameraRigProps) {
+  const controlsRef = useRef<OrbitControlsImpl | null>(null);
+  const { camera } = useThree();
+  const isResettingRef = useRef(false);
+
+  useEffect(() => {
+    if (resetTrigger > 0) {
+      isResettingRef.current = true;
+    }
+  }, [resetTrigger]);
+
+  useFrame((_, delta) => {
+    if (!isResettingRef.current || !controlsRef.current) return;
+
+    const factor = 1 - Math.exp(-7 * Math.min(delta, 0.05));
+    camera.position.lerp(DEFAULT_CAMERA_POS, factor);
+    controlsRef.current.target.lerp(DEFAULT_TARGET, factor);
+    controlsRef.current.update();
+
+    if (
+      camera.position.distanceTo(DEFAULT_CAMERA_POS) < 0.03 &&
+      controlsRef.current.target.distanceTo(DEFAULT_TARGET) < 0.03
+    ) {
+      camera.position.copy(DEFAULT_CAMERA_POS);
+      controlsRef.current.target.copy(DEFAULT_TARGET);
+      controlsRef.current.update();
+      isResettingRef.current = false;
+    }
+  });
+
+  return (
+    <OrbitControls
+      ref={controlsRef}
+      makeDefault
+      target={[0, 0.55, 0]}
+      enableDamping
+      dampingFactor={0.07}
+      minDistance={2.1}
+      maxDistance={10.5}
+      maxPolarAngle={Math.PI / 2 - 0.04}
+      onStart={() => {
+        isResettingRef.current = false;
+      }}
+    />
+  );
+}
+
+/**
+ * Palco 3D CAD / Blueprint: iluminação técnica, grid de referência e controles de órbita.
+ */
+export function CarScene({
+  car,
+  blowUp,
+  activeFilter,
+  wireframeOpacity,
+  showBody,
+  selectedSubsystemId,
+  hoveredSubsystemId,
+  resetCameraTrigger,
+  onSelectSubsystem,
+  onHoverSubsystem,
+}: CarSceneProps) {
+  const hoveredSub = car.subsystems.find((s) => s.id === hoveredSubsystemId);
+  const selectedSub = car.subsystems.find((s) => s.id === selectedSubsystemId);
+
+  return (
+    <div className="relative h-full w-full overflow-hidden bg-[#060b14]">
+      {/* HUD Técnico Superior Esquerdo */}
+      <div className="pointer-events-none absolute left-4 top-4 z-10 flex flex-col gap-2">
+        <div className="flex items-center gap-2 rounded-lg border border-sky-500/25 bg-[#070d18]/80 px-3 py-1.5 backdrop-blur-md">
+          <span className="h-2 w-2 animate-pulse rounded-full bg-sky-400" />
+          <span className="font-mono text-[11px] font-semibold tracking-wider text-sky-300">
+            VIEWPORT CAD // ISO 3/4
+          </span>
+          <span className="text-slate-600">|</span>
+          <span className="font-mono text-[11px] text-slate-400">
+            EXPLOSÃO: <strong className="text-sky-200">{blowUp}%</strong>
+          </span>
+        </div>
+
+        <div className="hidden rounded-md border border-slate-800/80 bg-[#070d18]/70 px-2.5 py-1 text-[11px] text-slate-400 backdrop-blur-sm sm:block">
+          Arrastar: Orbitar · Scroll: Zoom · Clique nas peças para inspecionar
+        </div>
+
+        {(hoveredSub || selectedSub) && (
+          <div className="flex items-center gap-2 rounded-md border border-slate-700/70 bg-[#091120]/85 px-2.5 py-1 text-xs backdrop-blur-md">
+            <span
+              className="h-2.5 w-2.5 rounded-full"
+              style={{
+                backgroundColor: (hoveredSub ?? selectedSub)?.accentColor,
+              }}
+            />
+            <span className="text-slate-400">
+              {hoveredSub ? 'Em foco:' : 'Selecionado:'}
+            </span>
+            <span className="font-medium text-slate-100">
+              {(hoveredSub ?? selectedSub)?.shortLabel}
+            </span>
+          </div>
+        )}
+      </div>
+
+      <Canvas
+        dpr={[1, 2]}
+        camera={{ position: [3.65, 2.05, 3.65], fov: 42, near: 0.1, far: 60 }}
+        gl={{ antialias: true, alpha: false }}
+        onPointerMissed={() => onHoverSubsystem(null)}
+      >
+        <color attach="background" args={['#060b14']} />
+        <fog attach="fog" args={['#060b14', 11, 24]} />
+
+        {/* Iluminação Técnica */}
+        <ambientLight intensity={0.55} />
+        <hemisphereLight args={['#38bdf8', '#090d16', 0.65]} />
+        <directionalLight position={[5, 8, 5]} intensity={1.35} color="#f0f9ff" />
+        <directionalLight position={[-5, 4, -5]} intensity={0.65} color="#38bdf8" />
+        <pointLight position={[0, 1.5, -2.6]} intensity={0.8} color="#f43f5e" distance={6} />
+
+        {/* Grid CAD de Referência no Chão */}
+        <Grid
+          position={[0, 0, 0]}
+          args={[20, 20]}
+          cellSize={0.5}
+          cellThickness={0.6}
+          cellColor="#0f2744"
+          sectionSize={2}
+          sectionThickness={1.1}
+          sectionColor="#1e4976"
+          fadeDistance={18}
+          fadeStrength={1.5}
+          infiniteGrid
+        />
+
+        {/* Marcador discreto de orientação Frontal (+Z) no chão */}
+        <group position={[0, 0.005, 2.55]}>
+          <mesh rotation={[-Math.PI / 2, 0, 0]}>
+            <ringGeometry args={[0.07, 0.09, 3]} />
+            <meshBasicMaterial color="#38bdf8" transparent opacity={0.55} />
+          </mesh>
+        </group>
+
+        {/* Modelo 3D Modular do Veículo */}
+        <FuscaProceduralModel
+          subsystems={car.subsystems}
+          blowUp={blowUp}
+          activeFilter={activeFilter}
+          wireframeOpacity={wireframeOpacity}
+          showBody={showBody}
+          selectedSubsystemId={selectedSubsystemId}
+          hoveredSubsystemId={hoveredSubsystemId}
+          onSelectSubsystem={onSelectSubsystem}
+          onHoverSubsystem={onHoverSubsystem}
+        />
+
+        <CameraRig resetTrigger={resetCameraTrigger} />
+      </Canvas>
+    </div>
+  );
+}
