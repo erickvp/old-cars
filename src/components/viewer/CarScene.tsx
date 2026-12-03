@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Grid, OrbitControls } from '@react-three/drei';
+import { ContactShadows, Environment, Grid, Lightformer, Line, OrbitControls } from '@react-three/drei';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import * as THREE from 'three';
 import type { CarModel, SubsystemId, SystemFilter } from '../../types/car';
@@ -19,8 +19,35 @@ interface CarSceneProps {
   onHoverSubsystem: (id: SubsystemId | null) => void;
 }
 
-const DEFAULT_CAMERA_POS = new THREE.Vector3(3.65, 2.05, 3.65);
+const DEFAULT_CAMERA_POS = new THREE.Vector3(3.55, 1.95, 3.55);
 const DEFAULT_TARGET = new THREE.Vector3(0, 0.55, 0);
+
+const FOOTPRINT_CORNERS: Array<Array<[number, number, number]>> = [
+  // Frente Esquerda (+X, +Z)
+  [
+    [0.58, 0.008, 2.08],
+    [0.82, 0.008, 2.08],
+    [0.82, 0.008, 1.84],
+  ],
+  // Frente Direita (-X, +Z)
+  [
+    [-0.58, 0.008, 2.08],
+    [-0.82, 0.008, 2.08],
+    [-0.82, 0.008, 1.84],
+  ],
+  // Traseira Esquerda (+X, -Z)
+  [
+    [0.58, 0.008, -2.08],
+    [0.82, 0.008, -2.08],
+    [0.82, 0.008, -1.84],
+  ],
+  // Traseira Direita (-X, -Z)
+  [
+    [-0.58, 0.008, -2.08],
+    [-0.82, 0.008, -2.08],
+    [-0.82, 0.008, -1.84],
+  ],
+];
 
 interface CameraRigProps {
   resetTrigger: number;
@@ -130,19 +157,66 @@ export function CarScene({
 
       <Canvas
         dpr={[1, 2]}
-        camera={{ position: [3.65, 2.05, 3.65], fov: 42, near: 0.1, far: 60 }}
+        camera={{ position: [3.55, 1.95, 3.55], fov: 42, near: 0.1, far: 60 }}
         gl={{ antialias: true, alpha: false }}
         onPointerMissed={() => onHoverSubsystem(null)}
       >
         <color attach="background" args={['#060b14']} />
         <fog attach="fog" args={['#060b14', 11, 24]} />
 
-        {/* Iluminação Técnica */}
-        <ambientLight intensity={0.55} />
-        <hemisphereLight args={['#38bdf8', '#090d16', 0.65]} />
-        <directionalLight position={[5, 8, 5]} intensity={1.35} color="#f0f9ff" />
-        <directionalLight position={[-5, 4, -5]} intensity={0.65} color="#38bdf8" />
-        <pointLight position={[0, 1.5, -2.6]} intensity={0.8} color="#f43f5e" distance={6} />
+        {/* Iluminação Técnica + Reflexos Metálicos CAD */}
+        <ambientLight intensity={0.45} />
+        <hemisphereLight args={['#38bdf8', '#090d16', 0.55]} />
+        <directionalLight position={[5, 8, 5]} intensity={1.45} color="#f8fafc" />
+        <directionalLight position={[-5, 4, -5]} intensity={0.7} color="#38bdf8" />
+        <pointLight position={[0, 1.5, -2.6]} intensity={0.75} color="#f43f5e" distance={6} />
+
+        <Environment resolution={256} frames={1}>
+          <Lightformer
+            form="rect"
+            intensity={2.2}
+            color="#e0f2fe"
+            position={[0, 5, 2]}
+            rotation={[Math.PI / 2, 0, 0]}
+            scale={[6, 3, 1]}
+          />
+          <Lightformer
+            form="rect"
+            intensity={1.6}
+            color="#38bdf8"
+            position={[5, 2, 0]}
+            rotation={[0, -Math.PI / 2, 0]}
+            scale={[5, 2, 1]}
+          />
+          <Lightformer
+            form="rect"
+            intensity={1.3}
+            color="#bae6fd"
+            position={[-5, 2, -1]}
+            rotation={[0, Math.PI / 2, 0]}
+            scale={[5, 2, 1]}
+          />
+          <Lightformer
+            form="rect"
+            intensity={1.1}
+            color="#f59e0b"
+            position={[0, 1.5, -5]}
+            rotation={[0, 0, 0]}
+            scale={[4, 1.5, 1]}
+          />
+        </Environment>
+
+        {/* Sombras suaves de contato no piso */}
+        <ContactShadows
+          position={[0, 0.004, 0]}
+          opacity={0.55}
+          scale={7.5}
+          blur={2.2}
+          far={2.4}
+          resolution={256}
+          frames={1}
+          color="#020617"
+        />
 
         {/* Grid CAD de Referência no Chão */}
         <Grid
@@ -159,11 +233,21 @@ export function CarScene({
           infiniteGrid
         />
 
-        {/* Marcador discreto de orientação Frontal (+Z) no chão */}
+        {/* Cantoneiras CAD delimitando o footprint 4,07m x 1,54m + seta frontal */}
+        {FOOTPRINT_CORNERS.map((pts, idx) => (
+          <Line
+            key={`footprint-${idx}`}
+            points={pts}
+            color="#38bdf8"
+            lineWidth={1.2}
+            transparent
+            opacity={0.45}
+          />
+        ))}
         <group position={[0, 0.005, 2.55]}>
           <mesh rotation={[-Math.PI / 2, 0, 0]}>
             <ringGeometry args={[0.07, 0.09, 3]} />
-            <meshBasicMaterial color="#38bdf8" transparent opacity={0.55} />
+            <meshBasicMaterial color="#38bdf8" transparent opacity={0.6} />
           </mesh>
         </group>
 

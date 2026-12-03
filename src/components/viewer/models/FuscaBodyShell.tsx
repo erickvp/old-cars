@@ -1,5 +1,13 @@
 import { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
+import {
+  NOOP_RAYCAST,
+  createLoftedBodyGeometry,
+  createSculptedFenderGeometry,
+  createTireWheelGeometries,
+  createTubeFromPoints,
+  type BodyStation,
+} from './geometryUtils';
 
 interface FuscaBodyShellProps {
   wireframeOpacity: number; // 0..100
@@ -7,294 +15,428 @@ interface FuscaBodyShellProps {
   isHighlighted: boolean;
 }
 
-const NOOP_RAYCAST: THREE.Object3D['raycast'] = () => {};
+const FUSCA_BODY_STATIONS: BodyStation[] = [
+  { z: 1.96, yBottom: 0.35, yBelt: 0.42, yTop: 0.45, wBottom: 0.16, wBelt: 0.22, wTop: 0.12 },
+  { z: 1.88, yBottom: 0.30, yBelt: 0.50, yTop: 0.55, wBottom: 0.28, wBelt: 0.34, wTop: 0.24 },
+  { z: 1.72, yBottom: 0.25, yBelt: 0.62, yTop: 0.68, wBottom: 0.38, wBelt: 0.43, wTop: 0.32 },
+  { z: 1.46, yBottom: 0.22, yBelt: 0.74, yTop: 0.81, wBottom: 0.46, wBelt: 0.49, wTop: 0.39 },
+  { z: 1.16, yBottom: 0.21, yBelt: 0.84, yTop: 0.90, wBottom: 0.51, wBelt: 0.52, wTop: 0.44 },
+  { z: 0.84, yBottom: 0.21, yBelt: 0.91, yTop: 0.96, wBottom: 0.54, wBelt: 0.54, wTop: 0.47 },
+  { z: 0.62, yBottom: 0.21, yBelt: 0.94, yTop: 1.14, wBottom: 0.55, wBelt: 0.56, wTop: 0.46 },
+  { z: 0.42, yBottom: 0.21, yBelt: 0.95, yTop: 1.38, wBottom: 0.56, wBelt: 0.57, wTop: 0.43 },
+  { z: 0.15, yBottom: 0.21, yBelt: 0.95, yTop: 1.46, wBottom: 0.57, wBelt: 0.58, wTop: 0.44 },
+  { z: -0.18, yBottom: 0.21, yBelt: 0.95, yTop: 1.48, wBottom: 0.57, wBelt: 0.58, wTop: 0.44 },
+  { z: -0.52, yBottom: 0.21, yBelt: 0.95, yTop: 1.44, wBottom: 0.57, wBelt: 0.58, wTop: 0.43 },
+  { z: -0.82, yBottom: 0.21, yBelt: 0.94, yTop: 1.32, wBottom: 0.56, wBelt: 0.57, wTop: 0.42 },
+  { z: -1.10, yBottom: 0.21, yBelt: 0.93, yTop: 1.16, wBottom: 0.55, wBelt: 0.56, wTop: 0.41 },
+  { z: -1.35, yBottom: 0.23, yBelt: 0.90, yTop: 1.00, wBottom: 0.52, wBelt: 0.52, wTop: 0.37 },
+  { z: -1.60, yBottom: 0.26, yBelt: 0.80, yTop: 0.85, wBottom: 0.48, wBelt: 0.48, wTop: 0.33 },
+  { z: -1.80, yBottom: 0.31, yBelt: 0.64, yTop: 0.69, wBottom: 0.41, wBelt: 0.41, wTop: 0.28 },
+  { z: -1.92, yBottom: 0.36, yBelt: 0.48, yTop: 0.52, wBottom: 0.30, wBelt: 0.30, wTop: 0.20 },
+  { z: -1.97, yBottom: 0.39, yBelt: 0.42, yTop: 0.44, wBottom: 0.16, wBelt: 0.18, wTop: 0.12 },
+];
+
+function pushPolyline(positions: number[], pts: Array<[number, number, number]>, closed = false) {
+  for (let i = 0; i < pts.length - 1; i++) {
+    positions.push(...pts[i], ...pts[i + 1]);
+  }
+  if (closed && pts.length > 2) {
+    positions.push(...pts[pts.length - 1], ...pts[0]);
+  }
+}
 
 /**
- * Silhueta clássica do VW Fusca (Tipo 1) renderizada em Wireframe / Raio-X blueprint.
- * Todas as malhas desativam raycast para não bloquear a seleção dos subsistemas internos.
+ * Silhueta em dupla curvatura do VW Fusca (1970–1986) em estilo CAD / Raio-X.
+ * Utiliza lofting limpo sem diagonais de triangulação e desativa raycasting para
+ * permitir interação direta com os subsistemas mecânicos internos.
  */
 export function FuscaBodyShell({
   wireframeOpacity,
   visible,
   isHighlighted,
 }: FuscaBodyShellProps) {
-  const { bodyGeo, frontFenderGeo, rearFenderGeo, windowCutoutGeo } = useMemo(() => {
-    // Perfil lateral do Fusca (sx = longitudinal -Z traseira .. +Z frente; sy = altura Y)
-    const bodyShape = new THREE.Shape();
-    bodyShape.moveTo(-1.95, 0.34);
-    bodyShape.lineTo(1.88, 0.34);
-    // Nariz e capô dianteiro inclinado característico
-    bodyShape.bezierCurveTo(2.02, 0.42, 2.02, 0.58, 1.88, 0.68);
-    bodyShape.bezierCurveTo(1.60, 0.84, 1.15, 0.94, 0.72, 0.96);
-    // Para-brisa inclinado até o topo da cabine
-    bodyShape.lineTo(0.42, 1.38);
-    // Teto abobadado clássico + vidro traseiro fastback
-    bodyShape.bezierCurveTo(0.08, 1.50, -0.52, 1.48, -0.96, 1.24);
-    bodyShape.bezierCurveTo(-1.35, 1.04, -1.68, 0.84, -1.92, 0.60);
-    bodyShape.bezierCurveTo(-2.02, 0.48, -2.02, 0.38, -1.95, 0.34);
+  const {
+    bodyLoft,
+    fenderFL,
+    fenderFR,
+    fenderRL,
+    fenderRR,
+    wheelGeos,
+    frontBumperGeo,
+    rearBumperGeo,
+    detailLinesGeo,
+  } = useMemo(() => {
+    const body = createLoftedBodyGeometry(FUSCA_BODY_STATIONS, 14);
+    const fl = createSculptedFenderGeometry({ isFront: true, side: 1 });
+    const fr = createSculptedFenderGeometry({ isFront: true, side: -1 });
+    const rl = createSculptedFenderGeometry({ isFront: false, side: 1 });
+    const rr = createSculptedFenderGeometry({ isFront: false, side: -1 });
+    const wheels = createTireWheelGeometries();
 
-    const extrudedBody = new THREE.ExtrudeGeometry(bodyShape, {
-      depth: 1.06,
-      bevelEnabled: true,
-      bevelThickness: 0.06,
-      bevelSize: 0.05,
-      bevelSegments: 2,
-      curveSegments: 22,
-    });
-    extrudedBody.translate(0, 0, -0.53);
+    // Para-choques curvos envolventes dianteiro e traseiro
+    const fBumper = createTubeFromPoints(
+      [
+        [0.70, 0.33, 1.94],
+        [0.52, 0.33, 2.04],
+        [0.0, 0.33, 2.08],
+        [-0.52, 0.33, 2.04],
+        [-0.70, 0.33, 1.94],
+      ],
+      0.028,
+      26,
+      10,
+    );
+    const rBumper = createTubeFromPoints(
+      [
+        [0.70, 0.33, -1.92],
+        [0.52, 0.33, -2.02],
+        [0.0, 0.33, -2.06],
+        [-0.52, 0.33, -2.02],
+        [-0.70, 0.33, -1.92],
+      ],
+      0.028,
+      26,
+      10,
+    );
 
-    // Recorte visual das janelas laterais (wireframe de contorno das áreas envidraçadas)
-    const winShape = new THREE.Shape();
-    winShape.moveTo(-0.88, 1.18);
-    winShape.bezierCurveTo(-0.52, 1.38, 0.04, 1.40, 0.35, 1.30);
-    winShape.lineTo(0.56, 0.99);
-    winShape.lineTo(-0.88, 0.99);
-    winShape.closePath();
+    // Linhas de corte CAD: para-brisa, janelas laterais c/ quebra-vento, vigia traseiro,
+    // frisos de porta e venezianas de ventilação da tampa do motor
+    const lines: number[] = [];
 
-    const extrudedWin = new THREE.ExtrudeGeometry(winShape, {
-      depth: 1.18,
-      bevelEnabled: false,
-      curveSegments: 14,
-    });
-    extrudedWin.translate(0, 0, -0.59);
+    // Para-brisa dianteiro
+    pushPolyline(
+      lines,
+      [
+        [0.42, 0.99, 0.72],
+        [0.37, 1.34, 0.45],
+        [-0.37, 1.34, 0.45],
+        [-0.42, 0.99, 0.72],
+      ],
+      true,
+    );
 
-    // Para-lama dianteiro abaulado (centrado ao redor de z = +1.20)
-    const fFender = new THREE.Shape();
-    fFender.moveTo(-0.46, 0.24);
-    fFender.bezierCurveTo(-0.44, 0.62, -0.18, 0.74, 0.05, 0.74);
-    fFender.bezierCurveTo(0.32, 0.74, 0.56, 0.60, 0.62, 0.30);
-    fFender.lineTo(0.38, 0.28);
-    fFender.absarc(0.0, 0.32, 0.34, 0, Math.PI, false);
-    fFender.closePath();
+    // Vigia traseiro clássico
+    pushPolyline(
+      lines,
+      [
+        [0.36, 1.31, -0.78],
+        [0.35, 1.12, -1.16],
+        [-0.35, 1.12, -1.16],
+        [-0.36, 1.31, -0.78],
+      ],
+      true,
+    );
 
-    const fFenderGeo = new THREE.ExtrudeGeometry(fFender, {
-      depth: 0.26,
-      bevelEnabled: true,
-      bevelThickness: 0.025,
-      bevelSize: 0.02,
-      bevelSegments: 2,
-      curveSegments: 18,
-    });
-    fFenderGeo.translate(0, 0, -0.13);
+    // Janelas laterais + corte das portas (ambos os lados)
+    for (const side of [1, -1]) {
+      // Janela da porta + quebra-vento
+      pushPolyline(
+        lines,
+        [
+          [side * 0.51, 0.99, 0.56],
+          [side * 0.44, 1.33, 0.36],
+          [side * 0.43, 1.40, -0.14],
+          [side * 0.53, 0.99, -0.14],
+        ],
+        true,
+      );
+      // Coluna do quebra-vento
+      pushPolyline(lines, [
+        [side * 0.50, 0.99, 0.34],
+        [side * 0.44, 1.34, 0.30],
+      ]);
 
-    // Para-lama traseiro abaulado (centrado ao redor de z = -1.20)
-    const rFender = new THREE.Shape();
-    rFender.moveTo(-0.56, 0.26);
-    rFender.bezierCurveTo(-0.52, 0.64, -0.24, 0.76, 0.02, 0.76);
-    rFender.bezierCurveTo(0.30, 0.76, 0.44, 0.58, 0.45, 0.24);
-    rFender.lineTo(0.34, 0.26);
-    rFender.absarc(0.0, 0.32, 0.34, 0, Math.PI, false);
-    rFender.closePath();
+      // Janela lateral traseira
+      pushPolyline(
+        lines,
+        [
+          [side * 0.53, 0.99, -0.22],
+          [side * 0.43, 1.39, -0.22],
+          [side * 0.43, 1.28, -0.72],
+          [side * 0.53, 0.98, -0.68],
+        ],
+        true,
+      );
 
-    const rFenderGeo = new THREE.ExtrudeGeometry(rFender, {
-      depth: 0.26,
-      bevelEnabled: true,
-      bevelThickness: 0.025,
-      bevelSize: 0.02,
-      bevelSegments: 2,
-      curveSegments: 18,
-    });
-    rFenderGeo.translate(0, 0, -0.13);
+      // Recorte da porta na carroceria
+      pushPolyline(lines, [
+        [side * 0.55, 0.95, 0.56],
+        [side * 0.56, 0.25, 0.56],
+        [side * 0.57, 0.25, -0.20],
+        [side * 0.56, 0.96, -0.20],
+      ]);
+    }
+
+    // Friso central do capô dianteiro
+    pushPolyline(lines, [
+      [0, 0.91, 0.86],
+      [0, 0.81, 1.46],
+      [0, 0.68, 1.72],
+      [0, 0.55, 1.88],
+    ]);
+
+    // Venezianas (aletas de entrada de ar) abaixo do vidro traseiro
+    for (let i = 0; i < 4; i++) {
+      const y = 1.07 - i * 0.032;
+      const z = -1.21 - i * 0.048;
+      pushPolyline(lines, [
+        [-0.26, y, z],
+        [0.26, y, z],
+      ]);
+    }
+
+    const dLinesGeo = new THREE.BufferGeometry();
+    dLinesGeo.setAttribute('position', new THREE.Float32BufferAttribute(lines, 3));
 
     return {
-      bodyGeo: extrudedBody,
-      frontFenderGeo: fFenderGeo,
-      rearFenderGeo: rFenderGeo,
-      windowCutoutGeo: extrudedWin,
+      bodyLoft: body,
+      fenderFL: fl,
+      fenderFR: fr,
+      fenderRL: rl,
+      fenderRR: rr,
+      wheelGeos: wheels,
+      frontBumperGeo: fBumper,
+      rearBumperGeo: rBumper,
+      detailLinesGeo: dLinesGeo,
     };
   }, []);
 
   useEffect(() => {
     return () => {
-      bodyGeo.dispose();
-      frontFenderGeo.dispose();
-      rearFenderGeo.dispose();
-      windowCutoutGeo.dispose();
+      bodyLoft.surfaceGeo.dispose();
+      bodyLoft.contourGeo.dispose();
+      fenderFL.surfaceGeo.dispose();
+      fenderFL.contourGeo.dispose();
+      fenderFR.surfaceGeo.dispose();
+      fenderFR.contourGeo.dispose();
+      fenderRL.surfaceGeo.dispose();
+      fenderRL.contourGeo.dispose();
+      fenderRR.surfaceGeo.dispose();
+      fenderRR.contourGeo.dispose();
+      wheelGeos.tireGeo.dispose();
+      wheelGeos.rimGeo.dispose();
+      wheelGeos.hubcapGeo.dispose();
+      frontBumperGeo.dispose();
+      rearBumperGeo.dispose();
+      detailLinesGeo.dispose();
     };
-  }, [bodyGeo, frontFenderGeo, rearFenderGeo, windowCutoutGeo]);
+  }, [
+    bodyLoft,
+    fenderFL,
+    fenderFR,
+    fenderRL,
+    fenderRR,
+    wheelGeos,
+    frontBumperGeo,
+    rearBumperGeo,
+    detailLinesGeo,
+  ]);
 
   if (!visible || wireframeOpacity <= 1) return null;
 
   const normOpacity = wireframeOpacity / 100;
-  const shellOpacity = normOpacity * (isHighlighted ? 0.24 : 0.11);
-  const wireOpacity = Math.min(1, normOpacity * (isHighlighted ? 0.95 : 0.62));
-  const wireColor = isHighlighted ? '#7dd3fc' : '#38bdf8';
+  const shellOpacity = normOpacity * (isHighlighted ? 0.22 : 0.09);
+  const lineOpacity = Math.min(1, normOpacity * (isHighlighted ? 0.95 : 0.68));
+  const lineColor = isHighlighted ? '#7dd3fc' : '#38bdf8';
 
-  const wheelPositions: Array<[number, number, number]> = [
-    [0.66, 0.32, 1.2],
-    [-0.66, 0.32, 1.2],
-    [0.66, 0.32, -1.2],
-    [-0.66, 0.32, -1.2],
+  const wheelConfigs: Array<{ pos: [number, number, number]; side: 1 | -1 }> = [
+    { pos: [0.65, 0.316, 1.2], side: 1 },
+    { pos: [-0.65, 0.316, 1.2], side: -1 },
+    { pos: [0.65, 0.316, -1.2], side: 1 },
+    { pos: [-0.65, 0.316, -1.2], side: -1 },
   ];
+
+  const fenders = [fenderFL, fenderFR, fenderRL, fenderRR];
 
   return (
     <group>
-      {/* Corpo central principal (rotacionado -90deg em Y para mapear +sx -> +Z frente) */}
-      <group rotation={[0, -Math.PI / 2, 0]}>
-        <mesh geometry={bodyGeo} raycast={NOOP_RAYCAST}>
-          <meshStandardMaterial
-            color="#0ea5e9"
-            emissive="#0284c7"
-            emissiveIntensity={0.2}
-            transparent
-            opacity={shellOpacity}
-            depthWrite={false}
-            side={THREE.DoubleSide}
-          />
-        </mesh>
-        <mesh geometry={bodyGeo} raycast={NOOP_RAYCAST}>
-          <meshBasicMaterial
-            color={wireColor}
-            wireframe
-            transparent
-            opacity={wireOpacity * 0.55}
-            depthWrite={false}
-          />
-        </mesh>
+      {/* Casco principal lofted em dupla curvatura */}
+      <mesh geometry={bodyLoft.surfaceGeo} raycast={NOOP_RAYCAST}>
+        <meshStandardMaterial
+          color="#0284c7"
+          emissive="#0ea5e9"
+          emissiveIntensity={0.22}
+          roughness={0.35}
+          metalness={0.2}
+          transparent
+          opacity={shellOpacity}
+          depthWrite={false}
+          side={THREE.DoubleSide}
+        />
+      </mesh>
+      <lineSegments geometry={bodyLoft.contourGeo} raycast={NOOP_RAYCAST}>
+        <lineBasicMaterial
+          color={lineColor}
+          transparent
+          opacity={lineOpacity * 0.72}
+          depthWrite={false}
+        />
+      </lineSegments>
 
-        {/* Contorno das janelas laterais */}
-        <mesh geometry={windowCutoutGeo} raycast={NOOP_RAYCAST}>
-          <meshBasicMaterial
-            color="#bae6fd"
-            wireframe
-            transparent
-            opacity={wireOpacity * 0.4}
-            depthWrite={false}
-          />
-        </mesh>
-      </group>
+      {/* Detalhes de janelas, portas e venezianas */}
+      <lineSegments geometry={detailLinesGeo} raycast={NOOP_RAYCAST}>
+        <lineBasicMaterial
+          color="#bae6fd"
+          transparent
+          opacity={lineOpacity * 0.85}
+          depthWrite={false}
+        />
+      </lineSegments>
 
-      {/* 4 Para-lamas abaulados */}
-      {[0.65, -0.65].map((xPos) => (
-        <group key={`fenders-${xPos}`}>
-          <group position={[xPos, 0, 1.2]} rotation={[0, -Math.PI / 2, 0]}>
-            <mesh geometry={frontFenderGeo} raycast={NOOP_RAYCAST}>
-              <meshStandardMaterial
-                color="#0ea5e9"
-                transparent
-                opacity={shellOpacity * 1.1}
-                depthWrite={false}
-                side={THREE.DoubleSide}
-              />
-            </mesh>
-            <mesh geometry={frontFenderGeo} raycast={NOOP_RAYCAST}>
-              <meshBasicMaterial
-                color={wireColor}
-                wireframe
-                transparent
-                opacity={wireOpacity * 0.68}
-                depthWrite={false}
-              />
-            </mesh>
-          </group>
-
-          <group position={[xPos, 0, -1.2]} rotation={[0, -Math.PI / 2, 0]}>
-            <mesh geometry={rearFenderGeo} raycast={NOOP_RAYCAST}>
-              <meshStandardMaterial
-                color="#0ea5e9"
-                transparent
-                opacity={shellOpacity * 1.1}
-                depthWrite={false}
-                side={THREE.DoubleSide}
-              />
-            </mesh>
-            <mesh geometry={rearFenderGeo} raycast={NOOP_RAYCAST}>
-              <meshBasicMaterial
-                color={wireColor}
-                wireframe
-                transparent
-                opacity={wireOpacity * 0.68}
-                depthWrite={false}
-              />
-            </mesh>
-          </group>
+      {/* 4 Para-lamas esculpidos em dupla curvatura */}
+      {fenders.map((fender, idx) => (
+        <group key={`fender-${idx}`}>
+          <mesh geometry={fender.surfaceGeo} raycast={NOOP_RAYCAST}>
+            <meshStandardMaterial
+              color="#0284c7"
+              emissive="#0ea5e9"
+              emissiveIntensity={0.18}
+              transparent
+              opacity={shellOpacity * 1.15}
+              depthWrite={false}
+              side={THREE.DoubleSide}
+            />
+          </mesh>
+          <lineSegments geometry={fender.contourGeo} raycast={NOOP_RAYCAST}>
+            <lineBasicMaterial
+              color={lineColor}
+              transparent
+              opacity={lineOpacity * 0.78}
+              depthWrite={false}
+            />
+          </lineSegments>
         </group>
       ))}
 
+      {/* Estribos laterais conectando para-lamas */}
+      {[0.63, -0.63].map((xPos) => (
+        <mesh key={`step-${xPos}`} position={[xPos, 0.22, -0.02]} raycast={NOOP_RAYCAST}>
+          <boxGeometry args={[0.17, 0.032, 1.44]} />
+          <meshStandardMaterial
+            color="#0ea5e9"
+            wireframe
+            transparent
+            opacity={lineOpacity * 0.55}
+            depthWrite={false}
+          />
+        </mesh>
+      ))}
+
       {/* Plataforma de assoalho e túnel central */}
-      <mesh position={[0, 0.21, 0]} raycast={NOOP_RAYCAST}>
-        <boxGeometry args={[1.18, 0.04, 3.1]} />
+      <mesh position={[0, 0.20, 0]} raycast={NOOP_RAYCAST}>
+        <boxGeometry args={[1.08, 0.025, 3.05]} />
         <meshBasicMaterial
           color="#0284c7"
           wireframe
           transparent
-          opacity={wireOpacity * 0.45}
+          opacity={lineOpacity * 0.35}
           depthWrite={false}
         />
       </mesh>
-      <mesh position={[0, 0.27, 0]} raycast={NOOP_RAYCAST}>
-        <boxGeometry args={[0.16, 0.11, 2.55]} />
+      <mesh position={[0, 0.255, -0.05]} raycast={NOOP_RAYCAST}>
+        <boxGeometry args={[0.15, 0.095, 2.5]} />
         <meshBasicMaterial
           color="#38bdf8"
           wireframe
           transparent
-          opacity={wireOpacity * 0.6}
+          opacity={lineOpacity * 0.5}
           depthWrite={false}
         />
       </mesh>
 
-      {/* Estribos laterais (Running boards) */}
-      {[0.67, -0.67].map((xPos) => (
-        <mesh key={`step-${xPos}`} position={[xPos, 0.23, 0]} raycast={NOOP_RAYCAST}>
-          <boxGeometry args={[0.18, 0.04, 1.48]} />
+      {/* Retrovisor externo esquerdo e maçanetas */}
+      <group position={[0.57, 1.03, 0.44]}>
+        <mesh rotation={[0, 0, -0.4]} raycast={NOOP_RAYCAST}>
+          <cylinderGeometry args={[0.008, 0.008, 0.08, 8]} />
           <meshBasicMaterial
-            color={wireColor}
+            color="#bae6fd"
+            transparent
+            opacity={lineOpacity * 0.85}
+            depthWrite={false}
+          />
+        </mesh>
+        <mesh position={[0.04, 0.03, -0.01]} rotation={[0, Math.PI / 2, 0]} raycast={NOOP_RAYCAST}>
+          <cylinderGeometry args={[0.048, 0.044, 0.022, 14]} />
+          <meshBasicMaterial
+            color="#bae6fd"
             wireframe
             transparent
-            opacity={wireOpacity * 0.7}
+            opacity={lineOpacity * 0.75}
+            depthWrite={false}
+          />
+        </mesh>
+      </group>
+      {[0.57, -0.57].map((xPos) => (
+        <mesh key={`handle-${xPos}`} position={[xPos, 0.91, -0.10]} raycast={NOOP_RAYCAST}>
+          <boxGeometry args={[0.02, 0.022, 0.11]} />
+          <meshBasicMaterial
+            color="#bae6fd"
+            transparent
+            opacity={lineOpacity * 0.8}
             depthWrite={false}
           />
         </mesh>
       ))}
 
-      {/* Para-choques dianteiro e traseiro */}
-      {[2.05, -2.05].map((zPos) => (
-        <group key={`bumper-${zPos}`} position={[0, 0.33, zPos]}>
-          <mesh raycast={NOOP_RAYCAST}>
-            <boxGeometry args={[1.44, 0.07, 0.06]} />
-            <meshBasicMaterial
-              color="#7dd3fc"
-              wireframe
-              transparent
-              opacity={wireOpacity * 0.85}
-              depthWrite={false}
-            />
-          </mesh>
-          {/* Garras do para-choque */}
-          {[-0.38, 0.38].map((xG) => (
-            <mesh key={`guard-${xG}`} position={[xG, 0.04, 0]} raycast={NOOP_RAYCAST}>
-              <boxGeometry args={[0.045, 0.14, 0.07]} />
-              <meshBasicMaterial
-                color="#7dd3fc"
-                wireframe
-                transparent
-                opacity={wireOpacity * 0.8}
-                depthWrite={false}
-              />
-            </mesh>
-          ))}
-        </group>
-      ))}
-
-      {/* Faróis redondos dianteiros 7" */}
-      {[0.57, -0.57].map((xPos) => (
-        <group key={`headlight-${xPos}`} position={[xPos, 0.61, 1.72]}>
-          <mesh rotation={[Math.PI / 2, 0, 0]} raycast={NOOP_RAYCAST}>
-            <cylinderGeometry args={[0.095, 0.095, 0.05, 16]} />
+      {/* Para-choques curvos com garras (over-riders) */}
+      <mesh geometry={frontBumperGeo} raycast={NOOP_RAYCAST}>
+        <meshBasicMaterial
+          color="#7dd3fc"
+          wireframe
+          transparent
+          opacity={lineOpacity * 0.65}
+          depthWrite={false}
+        />
+      </mesh>
+      <mesh geometry={rearBumperGeo} raycast={NOOP_RAYCAST}>
+        <meshBasicMaterial
+          color="#7dd3fc"
+          wireframe
+          transparent
+          opacity={lineOpacity * 0.65}
+          depthWrite={false}
+        />
+      </mesh>
+      {[2.05, -2.03].map((zB) =>
+        [-0.38, 0.38].map((xG) => (
+          <mesh key={`overrider-${zB}-${xG}`} position={[xG, 0.36, zB]} raycast={NOOP_RAYCAST}>
+            <boxGeometry args={[0.04, 0.15, 0.055]} />
             <meshBasicMaterial
               color="#bae6fd"
               wireframe
               transparent
-              opacity={wireOpacity * 0.9}
+              opacity={lineOpacity * 0.7}
               depthWrite={false}
             />
           </mesh>
-          <mesh position={[0, 0, 0.03]} raycast={NOOP_RAYCAST}>
-            <ringGeometry args={[0.068, 0.088, 20]} />
-            <meshBasicMaterial
-              color="#7dd3fc"
+        )),
+      )}
+
+      {/* Faróis redondos 7" embutidos nos para-lamas dianteiros */}
+      {[0.61, -0.61].map((xPos) => (
+        <group
+          key={`headlight-${xPos}`}
+          position={[xPos, 0.56, 1.73]}
+          rotation={[0.24, 0, 0]}
+        >
+          <mesh rotation={[Math.PI / 2, 0, 0]} raycast={NOOP_RAYCAST}>
+            <cylinderGeometry args={[0.095, 0.105, 0.09, 20]} />
+            <meshStandardMaterial
+              color="#38bdf8"
+              emissive="#7dd3fc"
+              emissiveIntensity={0.45}
+              wireframe
               transparent
-              opacity={wireOpacity * 0.75}
+              opacity={lineOpacity * 0.85}
+              depthWrite={false}
+            />
+          </mesh>
+          <mesh position={[0, 0, 0.045]} raycast={NOOP_RAYCAST}>
+            <ringGeometry args={[0.072, 0.092, 24]} />
+            <meshBasicMaterial
+              color="#e0f2fe"
+              transparent
+              opacity={lineOpacity * 0.9}
               side={THREE.DoubleSide}
               depthWrite={false}
             />
@@ -302,46 +444,59 @@ export function FuscaBodyShell({
         </group>
       ))}
 
-      {/* Lanternas traseiras ("Fafá" / clássicas) */}
-      {[0.57, -0.57].map((xPos) => (
+      {/* Lanternas traseiras nos para-lamas traseiros */}
+      {[0.61, -0.61].map((xPos) => (
         <mesh
           key={`taillight-${xPos}`}
-          position={[xPos, 0.56, -1.78]}
-          rotation={[0.25, 0, 0]}
+          position={[xPos, 0.52, -1.69]}
+          rotation={[-0.35, 0, 0]}
           raycast={NOOP_RAYCAST}
         >
-          <boxGeometry args={[0.09, 0.14, 0.06]} />
+          <capsuleGeometry args={[0.036, 0.075, 6, 12]} />
           <meshBasicMaterial
             color="#38bdf8"
             wireframe
             transparent
-            opacity={wireOpacity * 0.75}
+            opacity={lineOpacity * 0.8}
             depthWrite={false}
           />
         </mesh>
       ))}
 
-      {/* 4 Rodas + Calotas em Wireframe */}
-      {wheelPositions.map(([wx, wy, wz], idx) => (
-        <group key={`wheel-${idx}`} position={[wx, wy, wz]} rotation={[0, 0, Math.PI / 2]}>
-          <mesh raycast={NOOP_RAYCAST}>
-            <cylinderGeometry args={[0.31, 0.31, 0.17, 20]} />
+      {/* 4 Rodas detalhadas (Pneu 165/80 R15 + Roda + Calota VW abobadada) */}
+      {wheelConfigs.map(({ pos, side }, idx) => (
+        <group
+          key={`wheel-${idx}`}
+          position={pos}
+          rotation={[0, 0, side === 1 ? -Math.PI / 2 : Math.PI / 2]}
+        >
+          <mesh geometry={wheelGeos.tireGeo} raycast={NOOP_RAYCAST}>
+            <meshStandardMaterial
+              color="#0284c7"
+              wireframe
+              transparent
+              opacity={lineOpacity * 0.42}
+              depthWrite={false}
+            />
+          </mesh>
+          <mesh geometry={wheelGeos.rimGeo} raycast={NOOP_RAYCAST}>
             <meshBasicMaterial
               color="#38bdf8"
               wireframe
               transparent
-              opacity={wireOpacity * 0.55}
+              opacity={lineOpacity * 0.6}
               depthWrite={false}
             />
           </mesh>
-          <mesh raycast={NOOP_RAYCAST}>
-            <cylinderGeometry args={[0.16, 0.16, 0.19, 14]} />
-            <meshBasicMaterial
+          <mesh geometry={wheelGeos.hubcapGeo} raycast={NOOP_RAYCAST}>
+            <meshStandardMaterial
               color="#7dd3fc"
-              wireframe
+              emissive="#38bdf8"
+              emissiveIntensity={0.25}
               transparent
-              opacity={wireOpacity * 0.7}
+              opacity={shellOpacity * 1.4}
               depthWrite={false}
+              side={THREE.DoubleSide}
             />
           </mesh>
         </group>
