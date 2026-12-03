@@ -8,7 +8,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "scrape:prices": "node scripts/scrape-prices.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

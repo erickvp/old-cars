@@ -41,6 +41,9 @@ npm run dev
 # Verificar tipagem TypeScript
 npm run typecheck
 
+# Atualizar preços reais e links de compra em lojas brasileiras
+npm run scrape:prices
+
 # Gerar build de produção
 npm run build
 ```
@@ -56,6 +59,7 @@ src/
 ├── components/
 │   ├── layout/
 │   │   ├── ControlDock.tsx       # Barra flutuante inferior (Blow-up, filtros, wireframe)
+│   │   ├── PurchaseOptionsList.tsx # Links e preços de lojas para peças OEM e Restomod
 │   │   ├── TechSidebar.tsx       # Painel lateral direito (OEM, Restomod e orçamento)
 │   │   └── TopBar.tsx            # Seletor de veículo e resumo do orçamento
 │   └── viewer/
@@ -68,9 +72,12 @@ src/
 │           ├── FuscaEngineSystem.tsx     # sistema_alimentacao
 │           └── FuscaProceduralModel.tsx  # Orquestrador hierárquico e interpolação
 ├── data/
-│   └── cars/
-│       ├── fusca.ts              # Catálogo técnico estruturado do VW Fusca (1970–1986)
-│       └── index.ts              # Registro central de veículos (inclui roadmap Belina/Chevette/Opala)
+│   ├── cars/
+│   │   ├── fusca.ts              # Catálogo técnico estruturado do VW Fusca (1970–1986)
+│   │   └── index.ts              # Registro central de veículos (inclui roadmap Belina/Chevette/Opala)
+│   └── prices/
+│       ├── fusca-prices.json     # Preços reais e links coletados via scripts/scrape-prices.mjs
+│       └── fuscaPrices.ts        # Loader tipado dos preços coletados
 ├── types/
 │   └── car.ts                    # Interfaces genéricas (CarModel, CarSubsystem, UpgradeOption)
 └── utils/

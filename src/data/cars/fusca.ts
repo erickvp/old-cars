@@ -1,4 +1,8 @@
 import type { CarModel } from '../../types/car';
+import {
+  getOemPurchaseOptions,
+  getUpgradePurchaseOptions,
+} from '../prices/fuscaPrices';
 
 export const fuscaModel: CarModel = {
   id: 'vw-fusca-1970-1986',
@@ -78,6 +82,7 @@ export const fuscaModel: CarModel = {
             severity: 'media',
           },
         ],
+        purchaseOptions: getOemPurchaseOptions('sistema_direcao'),
       },
       upgrades: [
         {
@@ -111,6 +116,7 @@ export const fuscaModel: CarModel = {
             'Reversível caso preserve os pontos de fixação originais do painel',
           ],
           notes: 'Exige atenção ao alinhamento axial da coluna para não forçar o rolamento superior.',
+          purchaseOptions: getUpgradePurchaseOptions('fusca-eps-column'),
         },
         {
           id: 'fusca-rack-pinion',
@@ -130,8 +136,8 @@ export const fuscaModel: CarModel = {
             'Alinhamento completo de cambagem, cáster e convergência',
           ],
           cost: {
-            partsMin: 1450,
-            partsMax: 2300,
+            partsMin: 2800,
+            partsMax: 4000,
             laborMin: 900,
             laborMax: 1500,
             currency: 'BRL',
@@ -142,6 +148,7 @@ export const fuscaModel: CarModel = {
             'Fim definitivo do reajuste periódico de folga no setor',
             'Excelente combinação quando somado a freios a disco dianteiros',
           ],
+          purchaseOptions: getUpgradePurchaseOptions('fusca-rack-pinion'),
         },
         {
           id: 'fusca-steering-refresh',
@@ -172,6 +179,7 @@ export const fuscaModel: CarModel = {
             'Remove trepidações no volante em pisos irregulares',
             'Preserva placa preta / originalidade histórica',
           ],
+          purchaseOptions: getUpgradePurchaseOptions('fusca-steering-refresh'),
         },
       ],
     },
@@ -224,6 +232,7 @@ export const fuscaModel: CarModel = {
             severity: 'alta',
           },
         ],
+        purchaseOptions: getOemPurchaseOptions('sistema_eletrico_painel'),
       },
       upgrades: [
         {
@@ -256,6 +265,7 @@ export const fuscaModel: CarModel = {
             'Pré-requisito seguro para direção elétrica, ventoinha, multimídia e EFI',
             'Elimina manutenção de escovas e regulador eletromecânico',
           ],
+          purchaseOptions: getUpgradePurchaseOptions('fusca-alternator-90a'),
         },
         {
           id: 'fusca-start-stop-rfid',
@@ -274,8 +284,8 @@ export const fuscaModel: CarModel = {
             'Cabeamento 4 mm² protegido por fusíveis dedicados próximo à caixa principal',
           ],
           cost: {
-            partsMin: 280,
-            partsMax: 550,
+            partsMin: 140,
+            partsMax: 420,
             laborMin: 350,
             laborMax: 600,
             currency: 'BRL',
@@ -286,6 +296,7 @@ export const fuscaModel: CarModel = {
             'Camada adicional de imobilizador por proximidade RFID',
             'Instalação reversível sem cortar a chapa do painel se montado em suporte inferior',
           ],
+          purchaseOptions: getUpgradePurchaseOptions('fusca-start-stop-rfid'),
         },
         {
           id: 'fusca-multimedia-1din',
@@ -315,6 +326,7 @@ export const fuscaModel: CarModel = {
             'Visibilidade segura em manobras traseiras e uso diário com GPS',
             'Fácil remoção caso o proprietário deseje retornar ao rádio de época',
           ],
+          purchaseOptions: getUpgradePurchaseOptions('fusca-multimedia-1din'),
         },
         {
           id: 'fusca-blade-fusebox',
@@ -344,6 +356,7 @@ export const fuscaModel: CarModel = {
             'Fusíveis fáceis de encontrar em qualquer posto ou autopeças',
             'Redução drástica do risco de incêndio elétrico',
           ],
+          purchaseOptions: getUpgradePurchaseOptions('fusca-blade-fusebox'),
         },
       ],
     },
@@ -396,6 +409,7 @@ export const fuscaModel: CarModel = {
             severity: 'media',
           },
         ],
+        purchaseOptions: getOemPurchaseOptions('sistema_alimentacao'),
       },
       upgrades: [
         {
@@ -430,6 +444,7 @@ export const fuscaModel: CarModel = {
             'Proteção de motor por corte de giro e monitoramento de temperatura do óleo',
           ],
           notes: 'Obrigatório incluir acerto em dinamômetro ou rua com leitura de lambda.',
+          purchaseOptions: getUpgradePurchaseOptions('fusca-efi-programmable'),
         },
         {
           id: 'fusca-hall-ignition',
@@ -448,7 +463,7 @@ export const fuscaModel: CarModel = {
             'Enquadramento preciso com pistola de ponto estroboscópica',
           ],
           cost: {
-            partsMin: 480,
+            partsMin: 350,
             partsMax: 850,
             laborMin: 200,
             laborMax: 350,
@@ -460,6 +475,7 @@ export const fuscaModel: CarModel = {
             'Faísca mais forte facilita partidas frias e melhora queima em alta rotação',
             'Aparência clássica preservada no cofre do motor',
           ],
+          purchaseOptions: getUpgradePurchaseOptions('fusca-hall-ignition'),
         },
         {
           id: 'fusca-dual-carb',
@@ -489,6 +505,7 @@ export const fuscaModel: CarModel = {
             'Distribuição mais uniforme de mistura entre os 4 cilindros',
             'Visual icônico de época nos encontros de antigos',
           ],
+          purchaseOptions: getUpgradePurchaseOptions('fusca-dual-carb'),
         },
       ],
     },
@@ -534,6 +551,7 @@ export const fuscaModel: CarModel = {
             severity: 'media',
           },
         ],
+        purchaseOptions: getOemPurchaseOptions('carroceria_externa'),
       },
       upgrades: [
         {
@@ -552,8 +570,8 @@ export const fuscaModel: CarModel = {
             'Regulagem obrigatória de altura de facho em parede/alinhador óptico',
           ],
           cost: {
-            partsMin: 480,
-            partsMax: 950,
+            partsMin: 250,
+            partsMax: 570,
             laborMin: 150,
             laborMax: 300,
             currency: 'BRL',
@@ -564,6 +582,7 @@ export const fuscaModel: CarModel = {
             'Visibilidade noturna muito superior em rodovia',
             'Reversível em 30 minutos apenas trocando o globo óptico',
           ],
+          purchaseOptions: getUpgradePurchaseOptions('fusca-full-led-7'),
         },
         {
           id: 'fusca-acoustic-thermal',
@@ -593,6 +612,7 @@ export const fuscaModel: CarModel = {
             'Menor transferência de calor pelo túnel central e parede traseira',
             'Melhora significativa da resposta acústica do sistema de som',
           ],
+          purchaseOptions: getUpgradePurchaseOptions('fusca-acoustic-thermal'),
         },
       ],
     },

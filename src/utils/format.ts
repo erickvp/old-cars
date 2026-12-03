@@ -6,8 +6,26 @@ const brlFormatter = new Intl.NumberFormat('pt-BR', {
   maximumFractionDigits: 0,
 });
 
+const brlDetailedFormatter = new Intl.NumberFormat('pt-BR', {
+  style: 'currency',
+  currency: 'BRL',
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
 export function formatBRL(value: number): string {
   return brlFormatter.format(value);
+}
+
+export function formatBRLDetailed(value: number): string {
+  return brlDetailedFormatter.format(value);
+}
+
+export function formatDatePTBR(isoDate?: string): string | null {
+  if (!isoDate) return null;
+  const parsed = new Date(isoDate);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return parsed.toLocaleDateString('pt-BR');
 }
 
 export function formatRangeBRL(min: number, max: number): string {

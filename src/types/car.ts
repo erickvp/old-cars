@@ -41,12 +41,25 @@ export interface CriticalWearPoint {
   severity: WearSeverity;
 }
 
+export interface PurchaseOption {
+  id: string;
+  title: string;
+  store: string;
+  url: string;
+  price?: number;
+  priceRange?: { min: number; max: number };
+  listingType: 'product' | 'marketplace';
+  badge?: string;
+  scrapedAt?: string;
+}
+
 export interface OemSpecification {
   partName: string;
   oemCode: string;
   summary: string;
   specs: TechnicalSpecItem[];
   criticalWearPoints: CriticalWearPoint[];
+  purchaseOptions?: PurchaseOption[];
 }
 
 export interface UpgradeOption {
@@ -60,6 +73,7 @@ export interface UpgradeOption {
   difficulty: DifficultyLevel;
   benefits: string[];
   notes?: string;
+  purchaseOptions?: PurchaseOption[];
 }
 
 export interface CarSubsystem {

@@ -17,6 +17,7 @@ import {
   getUpgradeTotalRange,
   sumUpgradesCost,
 } from '../../utils/format';
+import { PurchaseOptionsList } from './PurchaseOptionsList';
 
 export type SidebarTab = 'oem' | 'upgrades';
 
@@ -338,6 +339,12 @@ export function TechSidebar({
                   </div>
                 </div>
 
+                {/* Onde Comprar Peças OEM / Reposição */}
+                <PurchaseOptionsList
+                  title="Onde Comprar (Peças OEM / Reposição)"
+                  options={selectedSubsystem.oem.purchaseOptions}
+                />
+
                 {/* Pontos Críticos de Desgaste */}
                 <div>
                   <h4 className="mb-2 flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-300">
@@ -457,6 +464,16 @@ export function TechSidebar({
                         <p className="mt-2 rounded border border-amber-500/20 bg-amber-500/5 px-2.5 py-1.5 text-[11px] text-amber-200/90">
                           Nota técnica: {upgrade.notes}
                         </p>
+                      )}
+
+                      {/* Opções de Compra Online */}
+                      {upgrade.purchaseOptions && upgrade.purchaseOptions.length > 0 && (
+                        <div className="mt-3">
+                          <PurchaseOptionsList
+                            title="Opções de Compra Online"
+                            options={upgrade.purchaseOptions}
+                          />
+                        </div>
                       )}
 
                       {/* Estimativa de Custo + Botão Adicionar */}
