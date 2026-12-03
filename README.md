@@ -1,6 +1,6 @@
 # RetroCAD BR — Engenharia Reversa & Planejamento Restomod
 
-Aplicação web interativa em estilo **CAD / Blueprint técnico** para inspeção 3D explodida (*Blow-up*), consulta de especificações originais (OEM) e planejamento de upgrades modernos (*restomod*) para clássicos nacionais brasileiros, iniciando pelo **Volkswagen Fusca (1970–1986)**.
+Aplicação web interativa em estilo **CAD / Blueprint técnico** para inspeção 3D explodida (*Blow-up*), consulta de especificações originais (OEM) e planejamento de upgrades modernos (*restomod*) para clássicos nacionais brasileiros: **Volkswagen Fusca (1970–1986)**, **Ford Belina / Corcel (1970–1991)**, **Chevrolet Chevette (1973–1993)** e **Chevrolet Opala / Caravan (1968–1992)**.
 
 ## Stack Tecnológica
 
@@ -14,7 +14,7 @@ Aplicação web interativa em estilo **CAD / Blueprint técnico** para inspeçã
 ## Funcionalidades do MVP
 
 - **Visualizador 3D Procedural Modular:**
-  - Silhueta clássica do VW Fusca em wireframe/raio-X ciano (`carroceria_externa`) com opacidade ajustável e sem bloqueio de *raycasting*.
+  - Silhuetas 3D em dupla curvatura em wireframe/raio-X ciano (`carroceria_externa`) para os 4 modelos (Fusca traseiro boxer; Belina perua FWD; Chevette cupê RWD; Opala sedã 6L RWD) com opacidade ajustável e sem bloqueio de *raycasting*.
   - Subsistemas mecânicos e elétricos isolados em grupos hierárquicos (`sistema_direcao`, `sistema_eletrico_painel`, `sistema_alimentacao`).
   - **Slider de Blow-up (0%–100%):** interpola suavemente a posição 3D dos subsistemas para fora do chassi, com linhas-guia tracejadas.
   - **Filtros de Sistema & Raycasting:** destaque interativo no hover/clique direto no 3D ou pelos filtros rápidos.
@@ -66,18 +66,21 @@ src/
 │       ├── CarScene.tsx          # Canvas Three.js, iluminação CAD, grid e OrbitControls
 │       ├── ExplosionGuides.tsx   # Linhas-guia tracejadas da vista explodida
 │       └── models/
-│           ├── FuscaBodyShell.tsx        # carroceria_externa (wireframe/raio-X)
-│           ├── FuscaSteeringSystem.tsx   # sistema_direcao
-│           ├── FuscaElectricalSystem.tsx # sistema_eletrico_painel
-│           ├── FuscaEngineSystem.tsx     # sistema_alimentacao
-│           └── FuscaProceduralModel.tsx  # Orquestrador hierárquico e interpolação
+│           ├── Fusca*.tsx                # Modelo 3D modular do VW Fusca (motor traseiro boxer)
+│           ├── ClassicBodyShell.tsx      # Casco lofted para carros de motor dianteiro
+│           ├── ClassicFrontEngineModel.tsx # Orquestrador 3D (Belina, Chevette e Opala)
+│           ├── FrontEngine*.tsx          # Subsistemas 3D (direção, elétrica e motor/cardan)
+│           └── frontEnginePresets.ts     # Dimensões e perfis CAD dos modelos dianteiros
 ├── data/
 │   ├── cars/
-│   │   ├── fusca.ts              # Catálogo técnico estruturado do VW Fusca (1970–1986)
-│   │   └── index.ts              # Registro central de veículos (inclui roadmap Belina/Chevette/Opala)
+│   │   ├── fusca.ts              # Catálogo técnico VW Fusca (1970–1986)
+│   │   ├── belina.ts             # Catálogo técnico Ford Belina / Corcel (1970–1991)
+│   │   ├── chevette.ts           # Catálogo técnico GM Chevette (1973–1993)
+│   │   ├── opala.ts              # Catálogo técnico GM Opala / Caravan (1968–1992)
+│   │   └── index.ts              # Registro central dos 4 veículos ativos
 │   └── prices/
-│       ├── fusca-prices.json     # Preços reais e links coletados via scripts/scrape-prices.mjs
-│       └── fuscaPrices.ts        # Loader tipado dos preços coletados
+│       ├── catalog-prices.json   # Preços reais e links coletados via scripts/scrape-prices.mjs
+│       └── catalogPrices.ts      # Loader tipado multi-veículos dos preços coletados
 ├── types/
 │   └── car.ts                    # Interfaces genéricas (CarModel, CarSubsystem, UpgradeOption)
 └── utils/

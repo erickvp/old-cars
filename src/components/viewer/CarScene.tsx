@@ -5,6 +5,8 @@ import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import * as THREE from 'three';
 import type { CarModel, SubsystemId, SystemFilter } from '../../types/car';
 import { FuscaProceduralModel } from './models/FuscaProceduralModel';
+import { ClassicFrontEngineModel } from './models/ClassicFrontEngineModel';
+import { FRONT_ENGINE_PRESETS } from './models/frontEnginePresets';
 
 interface CarSceneProps {
   car: CarModel;
@@ -22,32 +24,31 @@ interface CarSceneProps {
 const DEFAULT_CAMERA_POS = new THREE.Vector3(3.55, 1.95, 3.55);
 const DEFAULT_TARGET = new THREE.Vector3(0, 0.55, 0);
 
-const FOOTPRINT_CORNERS: Array<Array<[number, number, number]>> = [
-  // Frente Esquerda (+X, +Z)
-  [
-    [0.58, 0.008, 2.08],
-    [0.82, 0.008, 2.08],
-    [0.82, 0.008, 1.84],
-  ],
-  // Frente Direita (-X, +Z)
-  [
-    [-0.58, 0.008, 2.08],
-    [-0.82, 0.008, 2.08],
-    [-0.82, 0.008, 1.84],
-  ],
-  // Traseira Esquerda (+X, -Z)
-  [
-    [0.58, 0.008, -2.08],
-    [0.82, 0.008, -2.08],
-    [0.82, 0.008, -1.84],
-  ],
-  // Traseira Direita (-X, -Z)
-  [
-    [-0.58, 0.008, -2.08],
-    [-0.82, 0.008, -2.08],
-    [-0.82, 0.008, -1.84],
-  ],
-];
+function getFootprintCorners(halfWidth: number, halfLength: number): Array<Array<[number, number, number]>> {
+  const arm = 0.24;
+  return [
+    [
+      [halfWidth - arm, 0.008, halfLength],
+      [halfWidth, 0.008, halfLength],
+      [halfWidth, 0.008, halfLength - arm],
+    ],
+    [
+      [-halfWidth + arm, 0.008, halfLength],
+      [-halfWidth, 0.008, halfLength],
+      [-halfWidth, 0.008, halfLength - arm],
+    ],
+    [
+      [halfWidth - arm, 0.008, -halfLength],
+      [halfWidth, 0.008, -halfLength],
+      [halfWidth, 0.008, -halfLength + arm],
+    ],
+    [
+      [-halfWidth + arm, 0.008, -halfLength],
+      [-halfWidth, 0.008, -halfLength],
+      [-halfWidth, 0.008, -halfLength + arm],
+    ],
+  ];
+}
 
 interface CameraRigProps {
   resetTrigger: number;
@@ -117,6 +118,9 @@ export function CarScene({
 }: CarSceneProps) {
   const hoveredSub = car.subsystems.find((s) => s.id === hoveredSubsystemId);
   const selectedSub = car.subsystems.find((s) => s.id === selectedSubsystemId);
+  const frontPreset = FRONT_ENGINE_PRESETS[car.id];
+  const footprint = frontPreset?.footprint ?? { halfWidth: 0.82, halfLength: 2.08 };
+  const footprintCorners = getFootprintCorners(footprint.halfWidth, footprint.halfLength);
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#060b14]">
@@ -233,10 +237,10 @@ export function CarScene({
           infiniteGrid
         />
 
-        {/* Cantoneiras CAD delimitando o footprint 4,07m x 1,54m + seta frontal */}
-        {FOOTPRINT_CORNERS.map((pts, idx) => (
+        {/* Cantoneiras CAD delimitando o footprint do veículo + seta frontal */}
+        {footprintCorners.map((pts, idx) => (
           <Line
-            key={`footprint-${idx}`}
+            key={`footprint-${car.id}-${idx}`}
             points={pts}
             color="#38bdf8"
             lineWidth={1.2}
@@ -244,7 +248,7 @@ export function CarScene({
             opacity={0.45}
           />
         ))}
-        <group position={[0, 0.005, 2.55]}>
+        <group position={[0, 0.005, footprint.halfLength + 0.45]}>
           <mesh rotation={[-Math.PI / 2, 0, 0]}>
             <ringGeometry args={[0.07, 0.09, 3]} />
             <meshBasicMaterial color="#38bdf8" transparent opacity={0.6} />
@@ -252,17 +256,33 @@ export function CarScene({
         </group>
 
         {/* Modelo 3D Modular do Veículo */}
-        <FuscaProceduralModel
-          subsystems={car.subsystems}
-          blowUp={blowUp}
-          activeFilter={activeFilter}
-          wireframeOpacity={wireframeOpacity}
-          showBody={showBody}
-          selectedSubsystemId={selectedSubsystemId}
-          hoveredSubsystemId={hoveredSubsystemId}
-          onSelectSubsystem={onSelectSubsystem}
-          onHoverSubsystem={onHoverSubsystem}
-        />
+        {frontPreset ? (
+          <ClassicFrontEngineModel
+            key={car.id}
+            preset={frontPreset}
+            subsystems={car.subsystems}
+            blowUp={blowUp}
+            activeFilter={activeFilter}
+            wireframeOpacity={wireframeOpacity}
+            showBody={showBody}
+            selectedSubsystemId={selectedSubsystemId}
+            hoveredSubsystemId={hoveredSubsystemId}
+            onSelectSubsystem={onSelectSubsystem}
+            onHoverSubsystem={onHoverSubsystem}
+          />
+        ) : (
+          <FuscaProceduralModel
+            subsystems={car.subsystems}
+            blowUp={blowUp}
+            activeFilter={activeFilter}
+            wireframeOpacity={wireframeOpacity}
+            showBody={showBody}
+            selectedSubsystemId={selectedSubsystemId}
+            hoveredSubsystemId={hoveredSubsystemId}
+            onSelectSubsystem={onSelectSubsystem}
+            onHoverSubsystem={onHoverSubsystem}
+          />
+        )}
 
         <CameraRig resetTrigger={resetCameraTrigger} />
       </Canvas>

@@ -15,10 +15,17 @@ export function App() {
   const [wireframeOpacity, setWireframeOpacity] = useState<number>(65);
   const [showBody, setShowBody] = useState<boolean>(true);
   const [activeTab, setActiveTab] = useState<SidebarTab>('oem');
-  const [selectedUpgradeIds, setSelectedUpgradeIds] = useState<string[]>([]);
+  const [selectedUpgradesByCar, setSelectedUpgradesByCar] = useState<
+    Record<string, string[]>
+  >({});
   const [resetCameraTrigger, setResetCameraTrigger] = useState<number>(0);
 
   const selectedCar = useMemo(() => getCarById(selectedCarId), [selectedCarId]);
+
+  const selectedUpgradeIds = useMemo(
+    () => selectedUpgradesByCar[selectedCar.id] ?? [],
+    [selectedUpgradesByCar, selectedCar.id],
+  );
 
   const selectedSubsystem = useMemo(
     () =>
@@ -36,6 +43,7 @@ export function App() {
     setSelectedSubsystemId(null);
     setHoveredSubsystemId(null);
     setActiveFilter('all');
+    setResetCameraTrigger((n) => n + 1);
   };
 
   const handleFilterChange = (filter: SystemFilter) => {
@@ -50,11 +58,13 @@ export function App() {
   };
 
   const handleToggleUpgradeInProject = (upgradeId: string) => {
-    setSelectedUpgradeIds((prev) =>
-      prev.includes(upgradeId)
-        ? prev.filter((item) => item !== upgradeId)
-        : [...prev, upgradeId],
-    );
+    setSelectedUpgradesByCar((prev) => {
+      const current = prev[selectedCar.id] ?? [];
+      const updated = current.includes(upgradeId)
+        ? current.filter((item) => item !== upgradeId)
+        : [...current, upgradeId];
+      return { ...prev, [selectedCar.id]: updated };
+    });
   };
 
   return (

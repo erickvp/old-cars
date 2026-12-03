@@ -52,13 +52,8 @@ export function TopBar({
             className="h-9 cursor-pointer appearance-none rounded-lg border border-sky-500/30 bg-[#0b1424] pl-8 pr-8 text-xs font-medium text-slate-100 outline-none transition hover:border-sky-400/60 focus:border-sky-400 sm:text-sm"
           >
             {cars.map((car) => (
-              <option
-                key={car.id}
-                value={car.id}
-                disabled={car.status === 'coming_soon'}
-              >
+              <option key={car.id} value={car.id}>
                 {car.brand} {car.name} ({car.years})
-                {car.status === 'coming_soon' ? ' — Em breve' : ''}
               </option>
             ))}
           </select>

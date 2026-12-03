@@ -1,0 +1,1949 @@
+{
+  "scrapedAt": "2026-12-03T17:56:05.440Z",
+  "currency": "BRL",
+  "vehicles": {
+    "vw-fusca-1970-1986": {
+      "oem": {
+        "sistema_direcao": [
+          {
+            "id": "vw-fusca-1970-1986-oem-sistema_direcao-live-1",
+            "title": "Terminal de Direção N125 VW Fusca 65 a 90 Dianteiro Direito Rosca Direita Nakata",
+            "store": "Almeida Peças Antigas",
+            "url": "https://www.almeidapecasantigas.com.br/terminal-de-direcao-n125-vw-fusca-65-a-90-dianteiro-direito-rosca-direita-nakata",
+            "price": 130,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "fusca-oem-dir-ml",
+            "title": "Caixa de Direção Mecânica VW Fusca (TRW / Nakata / Roletada)",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/caixa-de-direcao-fusca-trw",
+            "priceRange": {
+              "min": 350,
+              "max": 1300
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "fusca-oem-dir-amz",
+            "title": "Caixa e Terminais de Direção VW Fusca 1970–1986",
+            "store": "Amazon Brasil",
+            "url": "https://www.amazon.com.br/s?k=caixa+de+direcao+fusca",
+            "priceRange": {
+              "min": 320,
+              "max": 980
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "sistema_eletrico_painel": [
+          {
+            "id": "vw-fusca-1970-1986-oem-sistema_eletrico_painel-live-1",
+            "title": "Caixa Porta Fusível VW Fusca Sedan Kombi Até 75 8 polos Nova de Época",
+            "store": "Almeida Peças Antigas",
+            "url": "https://www.almeidapecasantigas.com.br/caixa-porta-fusivel-vw-fusca-sedan-kombi-ate-75-8-polos-nova-de-epoca",
+            "price": 219,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "vw-fusca-1970-1986-oem-sistema_eletrico_painel-live-2",
+            "title": "Regulador De Voltagem Gol Fusca Brasilia Ar Gauss Ga999 Novo",
+            "store": "PartsXpert",
+            "url": "https://www.partsxpert.com.br/regulador-de-voltagem-gol-fusca-brasilia-ar-gauss-ga999-novo",
+            "price": 81.97,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "fusca-oem-ele-ml",
+            "title": "Dínamo 12V 30A & Velocímetro VDO Original VW Fusca",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/dinamo-fusca-velocimetro-vdo",
+            "priceRange": {
+              "min": 350,
+              "max": 1450
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "sistema_alimentacao": [
+          {
+            "id": "vw-fusca-1970-1986-oem-sistema_alimentacao-live-1",
+            "title": "Carburador Fusca Modelo Simples Solex 30 PIC Original Motor 1300/1500/1600",
+            "store": "Logos Carburadores",
+            "url": "https://www.logoscarburadores.com.br/carburador-recondicionado-vw-130015001600-fusca",
+            "price": 279.9,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "fusca-oem-ali-ml",
+            "title": "Carburador Solex 30 PIC / H30 PIC Fusca 1300/1500/1600",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/carburador-solex-30-pic-fusca",
+            "priceRange": {
+              "min": 280,
+              "max": 620
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "fusca-oem-ali-shp",
+            "title": "Carburador Simples Solex 30 PIC + Kit Reparo Fusca",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=carburador%20solex%2030%20pic%20fusca",
+            "priceRange": {
+              "min": 250,
+              "max": 580
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "carroceria_externa": [
+          {
+            "id": "vw-fusca-1970-1986-oem-carroceria_externa-live-1",
+            "title": "Jogo Guarnicao Borracha Porta Fusca Lado Direito Esquerdo Marca Uniao Borrachas VW 1138317212 Novo de Época",
+            "store": "Almeida Peças Antigas",
+            "url": "https://www.almeidapecasantigas.com.br/jogo-guarnicao-borracha-porta-fusca-lado-direito-esquerdo-marca-uniao-borrachas-vw-1138317212-novo-de-epoca",
+            "price": 200,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "fusca-oem-car-ml",
+            "title": "Par de Assoalhos e Caixas de Ar VW Fusca (Chapa Grossa)",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/assoalho-caixa-ar-fusca",
+            "priceRange": {
+              "min": 450,
+              "max": 1800
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "fusca-oem-car-shp",
+            "title": "Borrachas, Para-lamas e Reparos de Assoalho VW Fusca",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=assoalho%20vw%20fusca",
+            "priceRange": {
+              "min": 380,
+              "max": 1600
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ]
+      },
+      "upgrades": {
+        "fusca-eps-column": [
+          {
+            "id": "fusca-eps-ml-kit",
+            "title": "Kit Coluna de Direção Elétrica Adaptada p/ VW Fusca",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/kit-direcao-eletrica-fusca",
+            "priceRange": {
+              "min": 1450,
+              "max": 2500
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "fusca-eps-ml-etios",
+            "title": "Coluna Direção Elétrica Toyota Etios / Nissan March (Doadora)",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/coluna-direcao-eletrica-etios-march",
+            "priceRange": {
+              "min": 800,
+              "max": 1500
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "fusca-eps-shp-mod",
+            "title": "Módulo Controlador PWM & Coluna EPS (Peça Doadora)",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=modulo%20direcao%20eletrica%20pwm%20etios",
+            "priceRange": {
+              "min": 250,
+              "max": 1400
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "fusca-rack-pinion": [
+          {
+            "id": "fusca-rack-ml",
+            "title": "Kit Caixa de Direção Pinhão e Cremalheira p/ VW Fusca",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/kit-caixa-direcao-cremalheira-fusca",
+            "priceRange": {
+              "min": 2800,
+              "max": 4000
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "fusca-rack-shp",
+            "title": "Kit Conversão Direção Cremalheira VW Fusca Pivô / Embuchamento",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=kit%20caixa%20direcao%20cremalheira%20fusca",
+            "priceRange": {
+              "min": 2700,
+              "max": 3900
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "fusca-steering-refresh": [
+          {
+            "id": "vw-fusca-1970-1986-upg-fusca-steering-refresh-live-1",
+            "title": "Terminal de Direção N125 VW Fusca 65 a 90 Dianteiro Direito Rosca Direita Nakata",
+            "store": "Almeida Peças Antigas",
+            "url": "https://www.almeidapecasantigas.com.br/terminal-de-direcao-n125-vw-fusca-65-a-90-dianteiro-direito-rosca-direita-nakata",
+            "price": 130,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "fusca-ref-ml",
+            "title": "Amortecedor de Direção Cofap 22001 + Kit Terminais Fusca",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/amortecedor-direcao-cofap-fusca-22001",
+            "priceRange": {
+              "min": 105,
+              "max": 450
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "fusca-ref-amz",
+            "title": "Amortecedor de Direção Cofap Super 22001 VW Fusca",
+            "store": "Amazon Brasil",
+            "url": "https://www.amazon.com.br/s?k=amortecedor+direcao+cofap+fusca+22001",
+            "priceRange": {
+              "min": 95,
+              "max": 170
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "fusca-alternator-90a": [
+          {
+            "id": "vw-fusca-1970-1986-upg-fusca-alternator-90a-live-1",
+            "title": "Alternador VW Fusca/ Brasilia/ Kombi 12v 75A Cromado - Euro",
+            "store": "Fôlego Turbo",
+            "url": "https://folegoturbo.com.br/produtos/alternador-vw-fusca-brasilia-kombi-12v-75a-cromado-euro/",
+            "price": 715,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "fusca-alt-ml",
+            "title": "Kit Alternador 75A / 90A Completo p/ VW Fusca (c/ Torre e Cinta)",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/kit-alternador-fusca-90a-torre",
+            "priceRange": {
+              "min": 650,
+              "max": 1500
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "fusca-alt-shp",
+            "title": "Kit Conversão Dínamo p/ Alternador VW Fusca / Brasília",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=kit%20alternador%20fusca%20torre%20cinta",
+            "priceRange": {
+              "min": 600,
+              "max": 1350
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "fusca-start-stop-rfid": [
+          {
+            "id": "fusca-rfid-ml",
+            "title": "Kit Partida Botão Start Stop Universal 12V c/ Tag RFID",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/kit-start-stop-rfid-12v-universal",
+            "priceRange": {
+              "min": 120,
+              "max": 390
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "fusca-rfid-shp",
+            "title": "Sistema Start Stop Botão + Chave Presença RFID 12V",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=kit%20start%20stop%20rfid%20automotivo%2012v",
+            "priceRange": {
+              "min": 85,
+              "max": 280
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "fusca-rfid-amz",
+            "title": "Kit Botão Start Stop Automotivo com Sensor RFID",
+            "store": "Amazon Brasil",
+            "url": "https://www.amazon.com.br/s?k=kit+start+stop+rfid+automotivo",
+            "priceRange": {
+              "min": 130,
+              "max": 420
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "fusca-multimedia-1din": [
+          {
+            "id": "fusca-mm-ml",
+            "title": "Multimídia 1-DIN Tela Flutuante 9\"/10\" CarPlay + Câmera de Ré",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/multimidia-1-din-tela-flutuante-carplay",
+            "priceRange": {
+              "min": 650,
+              "max": 1350
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "fusca-mm-shp",
+            "title": "Central Multimídia 1 DIN Flutuante Android Auto / CarPlay",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=multimidia%201%20din%20tela%20flutuante%20carplay",
+            "priceRange": {
+              "min": 550,
+              "max": 1100
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "fusca-mm-amz",
+            "title": "Rádio 1-DIN Tela Flutuante 9\" Bluetooth + Câmera de Ré",
+            "store": "Amazon Brasil",
+            "url": "https://www.amazon.com.br/s?k=multimidia+1+din+tela+flutuante+carplay",
+            "priceRange": {
+              "min": 680,
+              "max": 1450
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "fusca-blade-fusebox": [
+          {
+            "id": "fusca-fuse-ml",
+            "title": "Chicote Elétrico Completo VW Fusca + Caixa Fusíveis Lâmina",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/chicote-eletrico-completo-fusca-caixa-fusivel",
+            "priceRange": {
+              "min": 600,
+              "max": 1450
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "fusca-fuse-shp",
+            "title": "Caixa de Fusíveis Lâmina 12 Vias Universal c/ LED + Relés",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=caixa%20de%20fusiveis%2012%20vias%20lamina%20led",
+            "priceRange": {
+              "min": 75,
+              "max": 240
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "fusca-efi-programmable": [
+          {
+            "id": "vw-fusca-1970-1986-upg-fusca-efi-programmable-live-1",
+            "title": "FT450 SFI - Injeção Eletrônica Programável FuelTech",
+            "store": "FuelTech Oficial",
+            "url": "https://www.fueltech.com.br/products/ft450-sfi",
+            "price": 4390,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "vw-fusca-1970-1986-upg-fusca-efi-programmable-live-2",
+            "title": "Kit Roda Fônica VW Fusca Poly-V Mod. Fucks",
+            "store": "Fôlego Turbo",
+            "url": "https://folegoturbo.com.br/produtos/kit-roda-fonica-vw-fusca-poly-v-mod-fucks/",
+            "price": 1260,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "fusca-efi-ml",
+            "title": "Kit Injeção Eletrônica Programável Completo p/ VW Fusca",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/kit-injecao-eletronica-fusca-fueltech",
+            "priceRange": {
+              "min": 4600,
+              "max": 8500
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "fusca-hall-ignition": [
+          {
+            "id": "vw-fusca-1970-1986-upg-fusca-hall-ignition-live-1",
+            "title": "Kit Bosch Ignição Eletrônica Fusca Kombi Hall Completo",
+            "store": "PartsXpert",
+            "url": "https://www.partsxpert.com.br/kit-bosch-ignicao-eletronica-fusca-kombi-hall-completo",
+            "price": 565.97,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "vw-fusca-1970-1986-upg-fusca-hall-ignition-live-2",
+            "title": "Kit Ignição Eletrônica Fusca + Cabos De Vela Azul Completo",
+            "store": "PartsXpert",
+            "url": "https://www.partsxpert.com.br/kit-ignicao-eletronica-fusca-cabos-de-vela-azul-completo",
+            "price": 550.36,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "fusca-hall-ml",
+            "title": "Kit Ignição Eletrônica Sensor Hall Fusca (Distribuidor + Módulo + Bobina MI)",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/kit-ignicao-eletronica-hall-fusca",
+            "priceRange": {
+              "min": 320,
+              "max": 850
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "fusca-dual-carb": [
+          {
+            "id": "vw-fusca-1970-1986-upg-fusca-dual-carb-live-1",
+            "title": "Torre de Comando Dupla Carburação Fusca 1500/1600",
+            "store": "Logos Carburadores",
+            "url": "https://www.logoscarburadores.com.br/torre-de-comando-dupla-carburacao-fusca-15001600",
+            "price": 159.9,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "fusca-dual-ml-solex",
+            "title": "Kit Dupla Carburação Solex 32 PDSIT Completo p/ VW Fusca",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/kit-dupla-carburacao-fusca-solex-32",
+            "priceRange": {
+              "min": 1500,
+              "max": 2400
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "fusca-dual-ml-weber",
+            "title": "Kit Dupla Carburação Weber 40 IDF / Fajs VW Fusca Boxer",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/kit-dupla-weber-40-fusca",
+            "priceRange": {
+              "min": 3800,
+              "max": 6500
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "fusca-full-led-7": [
+          {
+            "id": "vw-fusca-1970-1986-upg-fusca-full-led-7-live-1",
+            "title": "KIT PAR FAROL ANGEL EYES 7\" C/SUPORTES FUSCA KOMBI DRL SETA LED 6000K",
+            "store": "Fiorellis Acessórios",
+            "url": "https://www.fiorellisacessorios.com.br/par-farol-led-redondo-7pol-angel-eyes-fusca-kombi-willys",
+            "price": 489.9,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "fusca-led-ml",
+            "title": "Par Farol Full LED 7\" Angel Eyes DRL + Seta p/ VW Fusca",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/par-farol-led-7-polegadas-fusca-drl",
+            "priceRange": {
+              "min": 220,
+              "max": 570
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "fusca-led-shp",
+            "title": "Par Farol Redondo 7 Polegadas LED Projetor VW Fusca",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=par%20farol%20led%207%20polegadas%20fusca",
+            "priceRange": {
+              "min": 180,
+              "max": 490
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "fusca-acoustic-thermal": [
+          {
+            "id": "vw-fusca-1970-1986-upg-fusca-acoustic-thermal-live-1",
+            "title": "MANTA TERMO ACÚSTICA TECHNOISE - BORRACHA DE ESPUMA DE 6MM - (CAIXA C/ 1 FOLHA 100CM X 140CM) - TECHNOISE 13767",
+            "store": "Cia do Som Automotivo",
+            "url": "https://ciadosomautomotivo.com.br/produtos/manta-termo-acustica-technoise-borracha-de-espuma-de-6mm-caixa-c-1-folha-100cm-x-140cm-technoise-13767/",
+            "price": 225,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "vw-fusca-1970-1986-upg-fusca-acoustic-thermal-live-2",
+            "title": "KIT 4 FOLHAS MANTA ACÚSTICA TECHNOISE - FOLHA 30,5X90CM / ESPESSURA 2,2MM - P/ SOM AUTOMOTIVO - CÓD.10228",
+            "store": "Cia do Som Automotivo",
+            "url": "https://ciadosomautomotivo.com.br/produtos/kit-4-folhas-manta-acustica-technoise-folha-305x90cm-espessura-22mm-p-som-automotivo-cod-10228/",
+            "price": 345,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "fusca-aco-ml",
+            "title": "Manta Acústica Butílica Technoise / Asfáltica Rolo Automotivo",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/manta-acustica-automotiva-technoise",
+            "priceRange": {
+              "min": 180,
+              "max": 650
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ]
+      }
+    },
+    "ford-belina-1970-1991": {
+      "oem": {
+        "sistema_direcao": [
+          {
+            "id": "belina-oem-dir-ml",
+            "title": "Caixa de Direção Mecânica Corcel II / Belina / Del Rey (TRW)",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/caixa-direcao-mecanica-corcel-belina",
+            "priceRange": {
+              "min": 350,
+              "max": 650
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "belina-oem-dir-shp",
+            "title": "Kit Pivôs, Terminais e Barras Axiais Ford Belina / Corcel II",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=terminal%20direcao%20corcel%20belina",
+            "priceRange": {
+              "min": 150,
+              "max": 320
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "sistema_eletrico_painel": [
+          {
+            "id": "belina-oem-ele-ml",
+            "title": "Painel Instrumentos, Alternador & Comutador Ford Belina / Del Rey",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/painel-instrumentos-corcel-belina",
+            "priceRange": {
+              "min": 250,
+              "max": 950
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "belina-oem-ele-shp",
+            "title": "Chave de Seta & Caixa de Fusíveis Ford Corcel II / Belina",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=chave%20seta%20corcel%20belina",
+            "priceRange": {
+              "min": 140,
+              "max": 420
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "sistema_alimentacao": [
+          {
+            "id": "ford-belina-1970-1991-oem-sistema_alimentacao-live-1",
+            "title": "Carburador Gol CHT 460 1.6 Gasolina Weber",
+            "store": "Logos Carburadores",
+            "url": "https://www.logoscarburadores.com.br/carburador-gol-cht-460-16-gasolina-weber",
+            "price": 649.9,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "ford-belina-1970-1991-oem-sistema_alimentacao-live-2",
+            "title": "Reservatorio Radiador Expansão Corcel Belina Ford BD2M8K089B",
+            "store": "Almeida Peças Antigas",
+            "url": "https://www.almeidapecasantigas.com.br/reservatorio-radiador-expansao-corcel-belina-ford-bd2m8k089b",
+            "price": 69,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "belina-oem-ali-ml",
+            "title": "Carburador Weber 460 Motor CHT 1.6 Ford Belina / Corcel II",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/carburador-weber-460-cht-belina",
+            "priceRange": {
+              "min": 550,
+              "max": 1100
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "carroceria_externa": [
+          {
+            "id": "belina-oem-car-ml",
+            "title": "Faróis Retangulares, Lanternas e Borrachas Ford Belina II",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/farol-lanterna-ford-belina-ii",
+            "priceRange": {
+              "min": 220,
+              "max": 980
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "belina-oem-car-shp",
+            "title": "Kit Borrachas de Porta e Vidro Vigia Ford Belina",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=borracha%20porta%20ford%20belina",
+            "priceRange": {
+              "min": 180,
+              "max": 620
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ]
+      },
+      "upgrades": {
+        "belina-hydraulic-steering": [
+          {
+            "id": "belina-hid-ml",
+            "title": "Caixa de Direção Hidráulica ZF Del Rey / Belina / Corcel II",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/caixa-direcao-hidraulica-del-rey-belina",
+            "priceRange": {
+              "min": 600,
+              "max": 1250
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "belina-hid-kit",
+            "title": "Bomba Hidráulica + Reservatório & Mangueiras Ford Del Rey / CHT",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/bomba-direcao-hidraulica-del-rey-cht",
+            "priceRange": {
+              "min": 450,
+              "max": 1100
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "belina-eps-column": [
+          {
+            "id": "belina-eps-ml",
+            "title": "Coluna Direção Elétrica Toyota Etios / Nissan March + Módulo PWM",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/coluna-direcao-eletrica-etios-modulo",
+            "priceRange": {
+              "min": 950,
+              "max": 1850
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "belina-eps-shp",
+            "title": "Controlador PWM Universal para Coluna de Direção Elétrica EPS",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=modulo%20pwm%20direcao%20eletrica",
+            "priceRange": {
+              "min": 240,
+              "max": 520
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "belina-steering-refresh": [
+          {
+            "id": "belina-ref-ml",
+            "title": "Kit Completo Pivôs + Terminais + Buchas Bandeja Corcel II / Belina",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/kit-suspensao-pivo-terminal-belina-corcel",
+            "priceRange": {
+              "min": 220,
+              "max": 480
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "belina-ref-amz",
+            "title": "Par de Terminais e Barras Axiais Nakata / TRW Belina",
+            "store": "Amazon Brasil",
+            "url": "https://www.amazon.com.br/s?k=terminal+direcao+corcel+belina",
+            "priceRange": {
+              "min": 140,
+              "max": 320
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "belina-alternator-90a": [
+          {
+            "id": "belina-alt-ml",
+            "title": "Alternador Bosch / Valeo 90A Linha Ford CHT / VW AP Adaptável",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/alternador-90a-ford-cht-corcel-belina",
+            "priceRange": {
+              "min": 580,
+              "max": 1150
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "belina-alt-shp",
+            "title": "Alternador 90A 12V Regulador Integrado + Polia V",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=alternador%2090a%20polia%20v",
+            "priceRange": {
+              "min": 520,
+              "max": 980
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "belina-start-stop-rfid": [
+          {
+            "id": "belina-rfid-ml",
+            "title": "Kit Partida Botão Start Stop Universal 12V c/ Sensor RFID",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/kit-start-stop-rfid-12v-universal",
+            "priceRange": {
+              "min": 120,
+              "max": 390
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "belina-rfid-shp",
+            "title": "Kit Start Stop Push Button + Chave Presença RFID Automotivo",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=kit%20start%20stop%20rfid%20automotivo%2012v",
+            "priceRange": {
+              "min": 85,
+              "max": 280
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "belina-multimedia-1din": [
+          {
+            "id": "belina-mm-ml",
+            "title": "Central Multimídia 1-DIN Tela Flutuante 9\" CarPlay + Câmera de Ré",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/multimidia-1-din-tela-flutuante-carplay",
+            "priceRange": {
+              "min": 650,
+              "max": 1350
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "belina-mm-amz",
+            "title": "Rádio Multimídia 1-DIN Tela Flutuante Android Auto + Câmera",
+            "store": "Amazon Brasil",
+            "url": "https://www.amazon.com.br/s?k=multimidia+1+din+tela+flutuante+carplay",
+            "priceRange": {
+              "min": 680,
+              "max": 1450
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "belina-efi-programmable": [
+          {
+            "id": "ford-belina-1970-1991-upg-belina-efi-programmable-live-1",
+            "title": "FT450 SFI - Injeção Eletrônica Programável FuelTech",
+            "store": "FuelTech Oficial",
+            "url": "https://www.fueltech.com.br/products/ft450-sfi",
+            "price": 3690,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "belina-efi-ml",
+            "title": "Corpo TBI + Kit Roda Fônica & Bomba Externa 3 Bar Motor CHT",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/kit-injecao-eletronica-cht-fueltech",
+            "priceRange": {
+              "min": 1400,
+              "max": 3500
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "belina-efi-shp",
+            "title": "Bomba Combustível Externa 3 Bar + Sonda Wideband",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=bomba%20combustivel%20externa%203%20bar%20inje%C3%A7%C3%A3o",
+            "priceRange": {
+              "min": 280,
+              "max": 950
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "belina-hall-ignition": [
+          {
+            "id": "belina-hall-ml",
+            "title": "Distribuidor Ignição Eletrônica Hall Motor Ford CHT + Bobina MI",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/distribuidor-ignicao-eletronica-cht-hall",
+            "priceRange": {
+              "min": 380,
+              "max": 850
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "belina-hall-shp",
+            "title": "Módulo Ignição Eletrônica 6/7 Pinos Bosch + Bobina 2 Pinos",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=modulo%20ignicao%20eletronica%20bobina%20mi",
+            "priceRange": {
+              "min": 210,
+              "max": 490
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "belina-weber-460-rebuild": [
+          {
+            "id": "ford-belina-1970-1991-upg-belina-weber-460-rebuild-live-1",
+            "title": "Carburador Gol CHT 460 1.6 Gasolina Weber",
+            "store": "Logos Carburadores",
+            "url": "https://www.logoscarburadores.com.br/carburador-gol-cht-460-16-gasolina-weber",
+            "price": 649.9,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "belina-web-ml",
+            "title": "Carburador Weber 460 Novo (Mecar) / Recondicionado CHT 1.6",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/carburador-weber-460-cht-novo",
+            "priceRange": {
+              "min": 550,
+              "max": 1100
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "belina-led-headlights": [
+          {
+            "id": "belina-led-ml",
+            "title": "Par Faróis Arteb / Cibié Lente Vidro + Lâmpadas LED H4 Belina II",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/farol-belina-ii-del-rey-lampada-led-h4",
+            "priceRange": {
+              "min": 280,
+              "max": 680
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "belina-led-shp",
+            "title": "Kit Farol H4 LED Projetor Mini + Relé Duplo 12V",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=lampada%20h4%20mini%20projetor%20led",
+            "priceRange": {
+              "min": 140,
+              "max": 350
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "belina-acoustic-thermal": [
+          {
+            "id": "ford-belina-1970-1991-upg-belina-acoustic-thermal-live-1",
+            "title": "MANTA TERMO ACÚSTICA TECHNOISE - BORRACHA DE ESPUMA DE 6MM - (CAIXA C/ 1 FOLHA 100CM X 140CM) - TECHNOISE 13767",
+            "store": "Cia do Som Automotivo",
+            "url": "https://ciadosomautomotivo.com.br/produtos/manta-termo-acustica-technoise-borracha-de-espuma-de-6mm-caixa-c-1-folha-100cm-x-140cm-technoise-13767/",
+            "price": 225,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "ford-belina-1970-1991-upg-belina-acoustic-thermal-live-2",
+            "title": "KIT 4 FOLHAS MANTA ACÚSTICA TECHNOISE - FOLHA 30,5X90CM / ESPESSURA 2,2MM - P/ SOM AUTOMOTIVO - CÓD.10228",
+            "store": "Cia do Som Automotivo",
+            "url": "https://ciadosomautomotivo.com.br/produtos/kit-4-folhas-manta-acustica-technoise-folha-305x90cm-espessura-22mm-p-som-automotivo-cod-10228/",
+            "price": 345,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "belina-aco-ml",
+            "title": "Manta Acústica Butílica Technoise / Asfáltica p/ Assoalho Perua",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/manta-acustica-automotiva-technoise",
+            "priceRange": {
+              "min": 220,
+              "max": 750
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ]
+      }
+    },
+    "gm-chevette-1973-1993": {
+      "oem": {
+        "sistema_direcao": [
+          {
+            "id": "chevette-oem-dir-ml",
+            "title": "Caixa de Direção Mecânica GM Chevette / Marajó (TRW / Indisa)",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/caixa-direcao-chevette-trw",
+            "priceRange": {
+              "min": 350,
+              "max": 850
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "chevette-oem-dir-shp",
+            "title": "Kit Terminais de Direção & Pivôs Suspensão GM Chevette",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=terminal%20direcao%20pivo%20chevette",
+            "priceRange": {
+              "min": 140,
+              "max": 350
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "sistema_eletrico_painel": [
+          {
+            "id": "gm-chevette-1973-1993-oem-sistema_eletrico_painel-live-1",
+            "title": "Cabo Velocímetro Chevette 1974 A 1982",
+            "store": "PartsXpert",
+            "url": "https://www.partsxpert.com.br/cabo-velocimetro-chevette-1974-a-1982",
+            "price": 38.17,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "chevette-oem-ele-ml",
+            "title": "Painel Instrumentos, Alternador & Chicote Elétrico GM Chevette",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/painel-instrumentos-chevette-completo",
+            "priceRange": {
+              "min": 280,
+              "max": 1100
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "sistema_alimentacao": [
+          {
+            "id": "gm-chevette-1973-1993-oem-sistema_alimentacao-live-1",
+            "title": "Carburador Chevette e Chevy 1.6 2e Brosol A Gasolina",
+            "store": "Logos Carburadores",
+            "url": "https://www.logoscarburadores.com.br/carburador-chevette-e-chevy-16-2e-brosol-a-gasolina",
+            "price": 729.9,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "gm-chevette-1973-1993-oem-sistema_alimentacao-live-2",
+            "title": "Tampa Válvulas Chevette - Santilli",
+            "store": "Fôlego Turbo",
+            "url": "https://folegoturbo.com.br/produtos/tampa-valvulas-chevette-santilli-10yaz/",
+            "price": 724.9,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "chevette-oem-ali-ml",
+            "title": "Carburador Brosol 2E / Solex Simples GM Chevette 1.4 / 1.6",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/carburador-brosol-2e-chevette",
+            "priceRange": {
+              "min": 450,
+              "max": 900
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "carroceria_externa": [
+          {
+            "id": "gm-chevette-1973-1993-oem-carroceria_externa-live-1",
+            "title": "Emblema Chevette do Para-Lama Dianteiro do GM Chevette de 1982 a 1987 e 1993 Original GM 94623170 Novo de Época",
+            "store": "Almeida Peças Antigas",
+            "url": "https://www.almeidapecasantigas.com.br/emblema-chevette-do-para-lama-dianteiro-do-gm-chevette-de-1982-a-1987-e-1993-original-gm-94623170-novo-de-epoca",
+            "price": 329,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "chevette-oem-car-ml",
+            "title": "Faróis, Grade Dianteira & Kit Borrachas GM Chevette",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/grade-farol-borracha-chevette",
+            "priceRange": {
+              "min": 240,
+              "max": 1100
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ]
+      },
+      "upgrades": {
+        "chevette-eps-column": [
+          {
+            "id": "chevette-eps-ml",
+            "title": "Kit Coluna de Direção Elétrica Adaptada p/ GM Chevette (Etios/March)",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/kit-direcao-eletrica-chevette",
+            "priceRange": {
+              "min": 1350,
+              "max": 2400
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "chevette-eps-shp",
+            "title": "Coluna Elétrica Toyota Etios + Módulo Controlador PWM",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=coluna%20direcao%20eletrica%20etios",
+            "priceRange": {
+              "min": 800,
+              "max": 1550
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "chevette-front-disc-upgrade": [
+          {
+            "id": "chevette-freio-ml",
+            "title": "Kit Freio a Disco Ventilado Dianteiro Chevette (Pinças + Discos Monza/Vectra)",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/kit-freio-disco-ventilado-chevette",
+            "priceRange": {
+              "min": 650,
+              "max": 1450
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "chevette-freio-shp",
+            "title": "Par Discos Ventilados 256mm + Pastilhas Cerâmica GM",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=disco%20freio%20ventilado%20monza%20256mm",
+            "priceRange": {
+              "min": 290,
+              "max": 620
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "chevette-angle-pu-kit": [
+          {
+            "id": "chevette-pu-ml",
+            "title": "Kit Buchas Poliuretano (PU) Suspensão + Barra Panhard Regulável Chevette",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/kit-buchas-pu-panhard-chevette",
+            "priceRange": {
+              "min": 420,
+              "max": 1200
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "chevette-pu-shp",
+            "title": "Kit Ângulo Drift / Braços Reguláveis GM Chevette",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=buchas%20pu%20chevette%20suspensao",
+            "priceRange": {
+              "min": 320,
+              "max": 980
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "chevette-alternator-90a": [
+          {
+            "id": "chevette-alt-ml",
+            "title": "Alternador Moderno 90A / 120A GM Vectra / Corsa Adaptado p/ Chevette",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/alternador-90a-120a-chevette-gm",
+            "priceRange": {
+              "min": 550,
+              "max": 1100
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "chevette-alt-shp",
+            "title": "Alternador Bosch 90A GM Polia V + Suporte Tensor",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=alternador%2090a%20gm%20chevette",
+            "priceRange": {
+              "min": 480,
+              "max": 950
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "chevette-blade-fusebox": [
+          {
+            "id": "chevette-fuse-ml",
+            "title": "Chicote Elétrico Completo + Caixa Fusíveis Lâmina GM Chevette",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/chicote-eletrico-completo-chevette",
+            "priceRange": {
+              "min": 580,
+              "max": 1350
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "chevette-fuse-shp",
+            "title": "Caixa de Fusíveis Lâmina 12 Vias + Relés Auxiliares 40A",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=caixa%20de%20fusiveis%2012%20vias%20lamina%20led",
+            "priceRange": {
+              "min": 75,
+              "max": 240
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "chevette-multimedia-1din": [
+          {
+            "id": "chevette-mm-ml",
+            "title": "Multimídia 1-DIN Tela Flutuante 9\" CarPlay + Câmera de Ré",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/multimidia-1-din-tela-flutuante-carplay",
+            "priceRange": {
+              "min": 650,
+              "max": 1350
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "chevette-mm-amz",
+            "title": "Central 1-DIN Tela Flutuante Android Auto + Bluetooth",
+            "store": "Amazon Brasil",
+            "url": "https://www.amazon.com.br/s?k=multimidia+1+din+tela+flutuante+carplay",
+            "priceRange": {
+              "min": 680,
+              "max": 1450
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "chevette-efi-programmable": [
+          {
+            "id": "gm-chevette-1973-1993-upg-chevette-efi-programmable-live-1",
+            "title": "FT450 SFI - Injeção Eletrônica Programável FuelTech",
+            "store": "FuelTech Oficial",
+            "url": "https://www.fueltech.com.br/products/ft450-sfi",
+            "price": 4390,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "chevette-efi-ml",
+            "title": "Kit Roda Fônica 60-2 + Coletor 4 Bicos Injeção GM Chevette OHC",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/kit-injecao-eletronica-chevette-roda-fonica",
+            "priceRange": {
+              "min": 1500,
+              "max": 3800
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "chevette-efi-shp",
+            "title": "Bomba Elétrica 3 Bar + Bicos Bosch + Sonda Wideband",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=kit%20bomba%20combustivel%203%20bar%20bicos%20bosch",
+            "priceRange": {
+              "min": 450,
+              "max": 1400
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "chevette-carb-2e-ignition": [
+          {
+            "id": "gm-chevette-1973-1993-upg-chevette-carb-2e-ignition-live-1",
+            "title": "Carburador Chevette e Chevy 1.6 2e Brosol A Gasolina",
+            "store": "Logos Carburadores",
+            "url": "https://www.logoscarburadores.com.br/carburador-chevette-e-chevy-16-2e-brosol-a-gasolina",
+            "price": 729.9,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "chevette-2e-ml",
+            "title": "Carburador Brosol 2E Chevette + Bobina MI + Distribuidor Hall",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/carburador-2e-distribuidor-hall-chevette",
+            "priceRange": {
+              "min": 650,
+              "max": 1350
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "chevette-aluminum-radiator": [
+          {
+            "id": "chevette-rad-ml",
+            "title": "Radiador de Alumínio Brasado 2/3 Colmeias GM Chevette",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/radiador-aluminio-chevette",
+            "priceRange": {
+              "min": 950,
+              "max": 1450
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "chevette-rad-kit",
+            "title": "Kit Radiador Alumínio Chevette + Defletor + Ventoinha Elétrica",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/kit-radiador-aluminio-ventoinha-chevette",
+            "priceRange": {
+              "min": 1650,
+              "max": 2500
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "chevette-led-headlights": [
+          {
+            "id": "chevette-led-ml",
+            "title": "Par Faróis Lente Lisa / Vidro + Lâmpada LED H4 Projetor Chevette",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/farol-chevette-lampada-led-h4",
+            "priceRange": {
+              "min": 260,
+              "max": 650
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "chevette-led-shp",
+            "title": "Lâmpada LED H4 Mini Projetor 6000K + Chicote Relé Duplo",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=lampada%20h4%20mini%20projetor%20led",
+            "priceRange": {
+              "min": 140,
+              "max": 350
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "chevette-acoustic-thermal": [
+          {
+            "id": "gm-chevette-1973-1993-upg-chevette-acoustic-thermal-live-1",
+            "title": "MANTA TERMO ACÚSTICA TECHNOISE - BORRACHA DE ESPUMA DE 6MM - (CAIXA C/ 1 FOLHA 100CM X 140CM) - TECHNOISE 13767",
+            "store": "Cia do Som Automotivo",
+            "url": "https://ciadosomautomotivo.com.br/produtos/manta-termo-acustica-technoise-borracha-de-espuma-de-6mm-caixa-c-1-folha-100cm-x-140cm-technoise-13767/",
+            "price": 225,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "gm-chevette-1973-1993-upg-chevette-acoustic-thermal-live-2",
+            "title": "KIT 4 FOLHAS MANTA ACÚSTICA TECHNOISE - FOLHA 30,5X90CM / ESPESSURA 2,2MM - P/ SOM AUTOMOTIVO - CÓD.10228",
+            "store": "Cia do Som Automotivo",
+            "url": "https://ciadosomautomotivo.com.br/produtos/kit-4-folhas-manta-acustica-technoise-folha-305x90cm-espessura-22mm-p-som-automotivo-cod-10228/",
+            "price": 345,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "chevette-aco-ml",
+            "title": "Manta Acústica Butílica Technoise / Asfáltica Rolo Automotivo",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/manta-acustica-automotiva-technoise",
+            "priceRange": {
+              "min": 180,
+              "max": 650
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ]
+      }
+    },
+    "gm-opala-1968-1992": {
+      "oem": {
+        "sistema_direcao": [
+          {
+            "id": "opala-oem-dir-ml",
+            "title": "Caixa de Direção Hidráulica ZF / Mecânica Saginaw GM Opala",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/caixa-direcao-opala-hidraulica-zf",
+            "priceRange": {
+              "min": 650,
+              "max": 1850
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "opala-oem-dir-shp",
+            "title": "Barra Central, Pitman e Terminais Direção GM Opala / Caravan",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=barra%20direcao%20terminais%20opala",
+            "priceRange": {
+              "min": 280,
+              "max": 790
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "sistema_eletrico_painel": [
+          {
+            "id": "gm-opala-1968-1992-oem-sistema_eletrico_painel-live-1",
+            "title": "Suporte do Alternador Opala 94603307 - GM",
+            "store": "Almeida Peças Antigas",
+            "url": "https://www.almeidapecasantigas.com.br/suporte-do-alternador-94603307-gr2103-gm",
+            "price": 249,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "gm-opala-1968-1992-oem-sistema_eletrico_painel-live-2",
+            "title": "Velocímetro Opala 180Km/h Odometro Parcial Preto Opala 81 até 84 Original GM 94632362 Novo de Época",
+            "store": "Almeida Peças Antigas",
+            "url": "https://www.almeidapecasantigas.com.br/velocimetro-opala-180kmh-odometro-parcial-preto-opala-81-ate-84-original-gm-94632362-novo-de-epoca",
+            "price": 1190,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "opala-oem-ele-ml",
+            "title": "Painel Completo, Alternador Bosch & Chicote GM Opala / Caravan",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/painel-instrumentos-opala-comodoro",
+            "priceRange": {
+              "min": 450,
+              "max": 1600
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "sistema_alimentacao": [
+          {
+            "id": "gm-opala-1968-1992-oem-sistema_alimentacao-live-1",
+            "title": "Carburador Opala 6cc Solex H34 Alcool Original",
+            "store": "Logos Carburadores",
+            "url": "https://www.logoscarburadores.com.br/carburador-opala-4cc-solex-h34-alcool-original",
+            "price": 649.9,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "gm-opala-1968-1992-oem-sistema_alimentacao-live-2",
+            "title": "Carburador Opala 89/91 6cc 3e Gasolina Brosol Original",
+            "store": "Logos Carburadores",
+            "url": "https://www.logoscarburadores.com.br/ex15znbcv-carburador-opala-92-6cc-3e-gasolina-brosol-original",
+            "price": 889.9,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "opala-oem-ali-ml",
+            "title": "Carburador Solex H34 / Brosol 3E / DFV 446 GM Opala 4cc e 6cc",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/carburador-opala-6cc-3e-h34",
+            "priceRange": {
+              "min": 590,
+              "max": 1250
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "carroceria_externa": [
+          {
+            "id": "opala-oem-car-ml",
+            "title": "Conjunto Óptico Cibié, Frisos e Borrachas GM Opala / Caravan",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/farol-cibie-grade-borrachas-opala",
+            "priceRange": {
+              "min": 350,
+              "max": 1600
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "opala-oem-car-shp",
+            "title": "Kit Borrachas Porta, Porta-Malas e Para-brisa GM Opala",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=kit%20borrachas%20opala%20diplomata",
+            "priceRange": {
+              "min": 280,
+              "max": 890
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ]
+      },
+      "upgrades": {
+        "opala-hydraulic-rack": [
+          {
+            "id": "opala-rack-ml",
+            "title": "Kit Conversão Direção Pinhão e Cremalheira Hidráulica GM Opala",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/kit-direcao-hidraulica-cremalheira-opala",
+            "priceRange": {
+              "min": 2600,
+              "max": 4200
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "opala-rack-eps",
+            "title": "Kit Coluna Direção Elétrica EPS Adaptada p/ GM Opala",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/kit-direcao-eletrica-opala",
+            "priceRange": {
+              "min": 1500,
+              "max": 2600
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "opala-zf-box-overhaul": [
+          {
+            "id": "opala-zf-ml",
+            "title": "Caixa Direção Hidráulica ZF Remanufaturada + Bomba GM Opala",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/caixa-direcao-hidraulica-zf-opala",
+            "priceRange": {
+              "min": 850,
+              "max": 1850
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "opala-zf-kit",
+            "title": "Kit Reparo Vedação Caixa Direção Hidráulica ZF Opala",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=kit%20reparo%20caixa%20direcao%20zf%20opala",
+            "priceRange": {
+              "min": 140,
+              "max": 320
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "opala-pu-suspension": [
+          {
+            "id": "opala-pu-ml",
+            "title": "Kit Completo Buchas Poliuretano (PU) Agregado e Bandejas Opala",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/kit-buchas-pu-completo-opala",
+            "priceRange": {
+              "min": 480,
+              "max": 980
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "opala-pu-shp",
+            "title": "Kit Pivôs + Terminais + Buchas PU Suspensão GM Opala",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=kit%20buchas%20pu%20opala%20suspensao",
+            "priceRange": {
+              "min": 420,
+              "max": 890
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "opala-alternator-120a": [
+          {
+            "id": "gm-opala-1968-1992-upg-opala-alternator-120a-live-1",
+            "title": "Suporte do Alternador Opala 94603307 - GM",
+            "store": "Almeida Peças Antigas",
+            "url": "https://www.almeidapecasantigas.com.br/suporte-do-alternador-94603307-gr2103-gm",
+            "price": 249,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "opala-alt-ml",
+            "title": "Alternador Moderno 120A Bosch / Delco Adaptável GM Opala 4cc/6cc",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/alternador-120a-opala",
+            "priceRange": {
+              "min": 680,
+              "max": 1350
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "opala-blade-fusebox": [
+          {
+            "id": "opala-fuse-ml",
+            "title": "Chicote Elétrico Completo + Caixa Fusíveis Lâmina GM Opala",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/chicote-eletrico-completo-opala-caixa-fusivel",
+            "priceRange": {
+              "min": 750,
+              "max": 1650
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "opala-fuse-shp",
+            "title": "Caixa de Fusíveis Lâmina 12/16 Vias Universal c/ Relés",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=caixa%20de%20fusiveis%2012%20vias%20lamina%20led",
+            "priceRange": {
+              "min": 85,
+              "max": 260
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "opala-multimedia-1din": [
+          {
+            "id": "opala-mm-ml",
+            "title": "Multimídia 1-DIN Tela Flutuante 9\"/10\" CarPlay + Câmera de Ré",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/multimidia-1-din-tela-flutuante-carplay",
+            "priceRange": {
+              "min": 650,
+              "max": 1350
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "opala-mm-amz",
+            "title": "Rádio 1-DIN Tela Flutuante 9\" Bluetooth + Câmera de Ré",
+            "store": "Amazon Brasil",
+            "url": "https://www.amazon.com.br/s?k=multimidia+1+din+tela+flutuante+carplay",
+            "priceRange": {
+              "min": 680,
+              "max": 1450
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "opala-efi-programmable": [
+          {
+            "id": "gm-opala-1968-1992-upg-opala-efi-programmable-live-1",
+            "title": "FT450 SFI - Injeção Eletrônica Programável FuelTech",
+            "store": "FuelTech Oficial",
+            "url": "https://www.fueltech.com.br/products/ft450-sfi",
+            "price": 3690,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "opala-efi-ml",
+            "title": "Kit Injeção Eletrônica Programável 6 Cilindros GM Opala 4.1 (TBI / 6 Bicos)",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/kit-injecao-eletronica-opala-6cc-fueltech",
+            "priceRange": {
+              "min": 5200,
+              "max": 9800
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "opala-efi-fonica",
+            "title": "Polia Roda Fônica 60-2 + Suporte Sensor GM Opala 6cc",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/roda-fonica-opala-6-cilindros",
+            "priceRange": {
+              "min": 550,
+              "max": 1200
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "opala-hei-6x2-exhaust": [
+          {
+            "id": "gm-opala-1968-1992-upg-opala-hei-6x2-exhaust-live-1",
+            "title": "Coletor Admissão GM OPALA 4cc Weber com Aquecimento - JLM",
+            "store": "Fôlego Turbo",
+            "url": "https://folegoturbo.com.br/produtos/coletor-admissao-gm-opala-4cc-weber-com-aquecimento-jlm-1jk2k/",
+            "price": 966,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "opala-6x2-ml",
+            "title": "Coletor Escape Dimensionado 6x2 + Kit Completo GM Opala 6cc",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/coletor-dimensionado-6x2-opala",
+            "priceRange": {
+              "min": 390,
+              "max": 1050
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "opala-hei-ml",
+            "title": "Distribuidor HEI Eletrônico Bobina Acoplada Opala 6 Cilindros",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/distribuidor-hei-opala-6-cilindros",
+            "priceRange": {
+              "min": 500,
+              "max": 850
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "opala-aluminum-radiator": [
+          {
+            "id": "opala-rad-ml",
+            "title": "Radiador de Alumínio Brasado 3 Colmeias GM Opala 4cc / 6cc",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/radiador-aluminio-opala-6cc",
+            "priceRange": {
+              "min": 1250,
+              "max": 2400
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "opala-rad-kit",
+            "title": "Kit Radiador Alumínio Opala + Defletor & Dupla Ventoinha Elétrica",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/radiador-aluminio-ventoinha-opala",
+            "priceRange": {
+              "min": 1850,
+              "max": 3000
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "opala-cibie-led": [
+          {
+            "id": "opala-led-ml",
+            "title": "Conjunto Faróis Cibié / Arteb + Lâmpadas LED H4 c/ Relé Opala",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/farol-cibie-lampada-led-opala",
+            "priceRange": {
+              "min": 380,
+              "max": 950
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "opala-led-shp",
+            "title": "Kit Lâmpadas LED H4/H1 6000K + Chicote Relé Duplo 12V",
+            "store": "Shopee Brasil",
+            "url": "https://shopee.com.br/search?keyword=kit%20lampada%20led%20h4%20rele%20duplo",
+            "priceRange": {
+              "min": 150,
+              "max": 390
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ],
+        "opala-acoustic-thermal": [
+          {
+            "id": "gm-opala-1968-1992-upg-opala-acoustic-thermal-live-1",
+            "title": "MANTA TERMO ACÚSTICA TECHNOISE - BORRACHA DE ESPUMA DE 6MM - (CAIXA C/ 1 FOLHA 100CM X 140CM) - TECHNOISE 13767",
+            "store": "Cia do Som Automotivo",
+            "url": "https://ciadosomautomotivo.com.br/produtos/manta-termo-acustica-technoise-borracha-de-espuma-de-6mm-caixa-c-1-folha-100cm-x-140cm-technoise-13767/",
+            "price": 225,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "gm-opala-1968-1992-upg-opala-acoustic-thermal-live-2",
+            "title": "KIT 4 FOLHAS MANTA ACÚSTICA TECHNOISE - FOLHA 30,5X90CM / ESPESSURA 2,2MM - P/ SOM AUTOMOTIVO - CÓD.10228",
+            "store": "Cia do Som Automotivo",
+            "url": "https://ciadosomautomotivo.com.br/produtos/kit-4-folhas-manta-acustica-technoise-folha-305x90cm-espessura-22mm-p-som-automotivo-cod-10228/",
+            "price": 345,
+            "listingType": "product",
+            "badge": "Preço verificado",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          },
+          {
+            "id": "opala-aco-ml",
+            "title": "Manta Acústica Butílica Technoise / Asfáltica p/ Sedã Grande",
+            "store": "Mercado Livre",
+            "url": "https://lista.mercadolivre.com.br/manta-acustica-automotiva-technoise",
+            "priceRange": {
+              "min": 220,
+              "max": 780
+            },
+            "listingType": "marketplace",
+            "badge": "Comparar ofertas",
+            "scrapedAt": "2026-12-03T17:56:05.440Z"
+          }
+        ]
+      }
+    }
+  }
+}
